@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://v0-tylers-designerz-website.vercel.app/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://v0-tylers-designerz-website.vercel.app/images/og-bapeboy069.jpg</image:loc>
+      <image:title>BapeBoy069 / Tylers Designerz — Vintage BAPE Archive &amp; UGC Creator</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://v0-tylers-designerz-website.vercel.app/images/bapesta-camo-archive.jpg</image:loc>
+      <image:title>Vintage 2005 Bapesta FS-001 1st Camo Patent Low</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://v0-tylers-designerz-website.vercel.app/images/creator-editorial.jpg</image:loc>
+      <image:title>Jeremy Tyler Wolfram aka BapeBoy069 — Streetwear UGC Creator</image:title>
+    </image:image>
+  </url>
+</urlset>

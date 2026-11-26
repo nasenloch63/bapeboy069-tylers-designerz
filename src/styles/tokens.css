@@ -1,0 +1,99 @@
+/* ==========================================================================
+   DESIGN TOKENS — Harajuku Vintage Archive Editorial System (Stand 2027)
+   HSL-kuratiert · Warm Olive Obsidian Dark (Default) & Archival Print Light
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces — Warm Obsidian with subtle olive archival undertone */
+  --bg-base: hsl(90, 10%, 4%);
+  --bg-elevated: hsl(90, 11%, 7.5%);
+  --bg-surface: hsl(92, 11%, 10.5%);
+  --bg-surface-hover: hsl(92, 11%, 13.5%);
+  --bg-glass: hsla(90, 10%, 5%, 0.78);
+  --bg-overlay: hsla(90, 12%, 3%, 0.86);
+
+  /* Ink Hierarchy */
+  --ink-primary: hsl(42, 32%, 93%);
+  --ink-secondary: hsl(44, 11%, 66%);
+  --ink-muted: hsl(45, 7%, 46%);
+  --ink-inverse: hsl(90, 14%, 6%);
+
+  /* Heritage Vintage BAPE Palette (Zero Neon · Zero Purple) */
+  --accent-brass: hsl(41, 52%, 57%);
+  --accent-brass-hover: hsl(41, 58%, 65%);
+  --accent-brass-soft: hsla(41, 52%, 57%, 0.14);
+
+  --accent-camo: hsl(82, 26%, 39%);
+  --accent-camo-bright: hsl(82, 30%, 50%);
+  --accent-camo-soft: hsla(82, 26%, 39%, 0.18);
+
+  --accent-crimson: hsl(7, 64%, 49%);
+  --accent-crimson-soft: hsla(7, 64%, 49%, 0.14);
+
+  /* Structural Hairlines */
+  --line-subtle: hsla(42, 32%, 93%, 0.085);
+  --line-medium: hsla(42, 32%, 93%, 0.16);
+  --line-strong: hsla(42, 32%, 93%, 0.28);
+
+  /* Shadows */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.65);
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout Rhythm */
+  --header-h: 76px;
+  --container-max: 1360px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+}
+
+/* Archival Print Light Edition */
+:root[data-theme="light"] {
+  --bg-base: hsl(42, 28%, 94%);
+  --bg-elevated: hsl(42, 32%, 97%);
+  --bg-surface: hsl(0, 0%, 100%);
+  --bg-surface-hover: hsl(42, 24%, 91%);
+  --bg-glass: hsla(42, 30%, 96%, 0.92);
+  --bg-overlay: hsla(90, 12%, 8%, 0.65);
+
+  --ink-primary: hsl(92, 16%, 8%);
+  --ink-secondary: hsl(88, 8%, 30%);
+  --ink-muted: hsl(85, 6%, 45%);
+  --ink-inverse: hsl(42, 32%, 96%);
+
+  --accent-brass: hsl(39, 57%, 39%);
+  --accent-brass-hover: hsl(39, 62%, 31%);
+  --accent-brass-soft: hsla(39, 57%, 39%, 0.12);
+
+  --accent-camo: hsl(82, 29%, 31%);
+  --accent-camo-bright: hsl(82, 32%, 38%);
+  --accent-camo-soft: hsla(82, 29%, 31%, 0.13);
+
+  --accent-crimson: hsl(7, 68%, 42%);
+  --accent-crimson-soft: hsla(7, 68%, 42%, 0.11);
+
+  --line-subtle: hsla(92, 15%, 9%, 0.09);
+  --line-medium: hsla(92, 15%, 9%, 0.16);
+  --line-strong: hsla(92, 15%, 9%, 0.28);
+
+  --shadow-sm: 0 4px 16px rgba(18, 22, 14, 0.06);
+  --shadow-md: 0 14px 36px rgba(18, 22, 14, 0.10);
+  --shadow-lg: 0 28px 70px rgba(18, 22, 14, 0.14);
+}

@@ -1,0 +1,708 @@
+/* ==========================================================================
+   LAYOUT ARCHITECTURE — Header, Sticky 3D Bapesta Scroll Track, Sections & Footer
+   ========================================================================== */
+
+/* ---------- Persistent Floating Archival Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 500;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--line-medium);
+  background: var(--bg-surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  min-width: 0;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-brass);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .brand-emblem {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-mark {
+    gap: 8px;
+  }
+  .brand-title {
+    font-size: 0.61rem;
+    letter-spacing: 0.01em;
+  }
+  .brand-sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-desktop a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  position: relative;
+  padding: 6px 0;
+  white-space: nowrap;
+  transition: color var(--dur-fast) ease;
+}
+
+.nav-desktop a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent-brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-editorial);
+}
+
+.nav-desktop a:hover {
+  color: var(--ink-primary);
+}
+
+.nav-desktop a:hover::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-socials {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 1120px) {
+  .nav-desktop {
+    display: flex;
+  }
+  .header-socials {
+    display: flex;
+  }
+}
+
+/* Mobile Nav Drawer */
+.mobile-nav {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  background: var(--bg-base);
+  z-index: 490;
+  padding: 32px var(--gutter) 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity var(--dur-base) var(--ease-editorial),
+    transform var(--dur-base) var(--ease-editorial),
+    visibility var(--dur-base);
+  overflow-y: auto;
+}
+
+.mobile-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav-links a {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (min-width: 1120px) {
+  .hamburger-btn,
+  .mobile-nav {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   STICKY 3D BAPESTA EXPERIENCE TRACK (Hero + 4 Scroll-Choreographed Chapters)
+   ========================================================================== */
+.experience-track {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(circle at 72% 36%, hsla(82, 26%, 32%, 0.14), transparent 48%),
+    radial-gradient(circle at 22% 72%, hsla(41, 52%, 48%, 0.08), transparent 44%),
+    var(--bg-base);
+}
+
+:root[data-theme="light"] .experience-track {
+  background:
+    radial-gradient(circle at 72% 36%, hsla(82, 26%, 44%, 0.11), transparent 48%),
+    radial-gradient(circle at 22% 72%, hsla(41, 52%, 52%, 0.09), transparent 44%),
+    var(--bg-base);
+}
+
+/* Subtle Organic Archival Camo Silhouette Watermark behind 3D Stage */
+.camo-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.webgl-sticky-layer {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.webgl-sticky-layer.is-interactive {
+  pointer-events: auto;
+}
+
+#bapestaCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#bapestaCanvas.is-dragging {
+  cursor: grabbing;
+}
+
+.webgl-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.webgl-fallback img {
+  max-height: 62vh;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Minimal Scroll Telemetry HUD pinned cleanly below Header (never collides with CTAs/Dock) */
+.stage-telemetry {
+  position: absolute;
+  top: calc(var(--header-h) + 18px);
+  right: var(--gutter);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.stage-chapter-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-subtle);
+}
+
+.stage-progress-track {
+  width: 82px;
+  height: 2px;
+  background: var(--line-medium);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.stage-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent-brass);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.stage-drag-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-medium);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--dur-base) ease, transform var(--dur-base) ease;
+}
+
+.webgl-sticky-layer.is-interactive .stage-drag-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Flowing Editorial Beats overlaid cleanly opposite the 3D Bapesta */
+.experience-beats {
+  position: relative;
+  z-index: 3;
+  margin-top: -100vh;
+  pointer-events: none;
+}
+
+/* Beat 0: HERO */
+.hero-beat {
+  min-height: 100vh;
+  padding-top: calc(var(--header-h) + 26px);
+  padding-bottom: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-editorial {
+  max-width: 560px;
+  pointer-events: auto;
+}
+
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hero-archive-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-secondary);
+  padding: 4px 10px;
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-xs);
+  background: var(--bg-glass);
+}
+
+.hero-editorial .display-h1 {
+  margin-bottom: 18px;
+}
+
+.hero-editorial .lead-copy {
+  margin-bottom: 22px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.hero-scroll-cue {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: color var(--dur-fast) ease;
+}
+
+.hero-scroll-cue:hover {
+  color: var(--accent-brass);
+}
+
+/* Scroll Chapters 01–03 */
+.chapter-beat {
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  padding-block: 48px;
+}
+
+.chapter-beat--right .container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chapter-card {
+  max-width: 440px;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line-medium);
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+}
+
+.chapter-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line-subtle);
+  padding-bottom: 10px;
+}
+
+.chapter-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.chapter-card p {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.chapter-specs {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--line-subtle);
+  padding-top: 14px;
+}
+
+.chapter-specs li {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-primary);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chapter-specs span {
+  color: var(--ink-muted);
+}
+
+/* Beat 4: Interactive 360° Vault Lab (Colorway Switcher & Direct Piece Request) */
+.vault-lab-beat {
+  min-height: 98vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 52px;
+  padding-top: 40vh;
+}
+
+.vault-lab-dock {
+  pointer-events: auto;
+  background: var(--bg-glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 960px) {
+  .vault-lab-dock {
+    grid-template-columns: 1.15fr 1.25fr auto;
+    align-items: center;
+    gap: 28px;
+  }
+}
+
+/* Mobile Adjustments for 3D Stage so Shoe sits cleanly above Cards */
+@media (max-width: 959px) {
+  .hero-beat {
+    align-items: flex-end;
+    padding-top: 39vh;
+    padding-bottom: 42px;
+  }
+  .hero-editorial {
+    width: 100%;
+    max-width: 100%;
+    background: var(--bg-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line-medium);
+  }
+  .chapter-beat {
+    align-items: flex-end;
+    padding-top: 38vh;
+  }
+  .chapter-beat--right .container {
+    justify-content: flex-start;
+  }
+  .chapter-card {
+    max-width: 100%;
+    padding: 22px;
+  }
+  .stage-telemetry {
+    top: calc(var(--header-h) + 10px);
+    right: 16px;
+  }
+  .stage-progress-track,
+  .stage-drag-hint {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   STANDARD CONTENT SECTIONS
+   ========================================================================== */
+.content-section {
+  position: relative;
+  z-index: 4;
+  padding-block: clamp(72px, 9vw, 136px);
+  background: var(--bg-base);
+  border-top: 1px solid var(--line-subtle);
+}
+
+.content-section--elevated {
+  background: var(--bg-elevated);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.section-head-copy {
+  max-width: 680px;
+  display: grid;
+  gap: 14px;
+}
+
+/* Archival Marquee Strip */
+.archive-marquee {
+  position: relative;
+  z-index: 4;
+  overflow: hidden;
+  border-top: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--bg-elevated);
+  padding-block: 16px;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 44px;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 44px;
+  white-space: nowrap;
+}
+
+.marquee-item strong {
+  color: var(--accent-brass);
+  font-weight: 600;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  z-index: 4;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--line-subtle);
+  padding-top: 72px;
+  padding-bottom: 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+@media (min-width: 860px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+  }
+}
+
+.footer-col h3 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  transition: color var(--dur-fast) ease;
+}
+
+.footer-links a:hover {
+  color: var(--ink-primary);
+}
+
+.footer-bottom {
+  padding-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.footer-disclaimer {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  max-width: 78ch;
+  line-height: 1.55;
+  margin-top: 18px;
+}

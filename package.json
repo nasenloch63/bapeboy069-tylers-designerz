@@ -1,0 +1,18 @@
+{
+  "name": "bapeboy069-tylers-designerz",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "lenis": "^1.3.29",
+    "three": "^0.187.0"
+  }
+}

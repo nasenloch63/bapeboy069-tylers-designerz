@@ -97,6 +97,120 @@ export function createFirstCamoTexture(palette = ['#5d6a3e', '#3c4928', '#7d8452
 }
 
 /**
+ * Generates Jeremy's signature City Camo texture + synchronized Glow-in-the-Dark emissiveMap
+ * (Grey/Charcoal/White City Camo by day -> Phosphor Green #4CFF8F glow by night, inspired by IMG_7426)
+ */
+export function createCityCamoGlowTextures() {
+  const size = 1024;
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = size;
+  colorCanvas.height = size;
+  const cCtx = colorCanvas.getContext('2d');
+
+  const glowCanvas = document.createElement('canvas');
+  glowCanvas.width = size;
+  glowCanvas.height = size;
+  const gCtx = glowCanvas.getContext('2d');
+
+  const rand = mulberry32(697426);
+
+  // Mid-slate grey base
+  cCtx.fillStyle = '#5c6266';
+  cCtx.fillRect(0, 0, size, size);
+  gCtx.fillStyle = '#000000';
+  gCtx.fillRect(0, 0, size, size);
+
+  const drawBlob = (ctx, cx, cy, rx, ry, color) => {
+    const points = 11;
+    const angles = [];
+    for (let i = 0; i < points; i++) {
+      const a = (i / points) * Math.PI * 2;
+      const jitter = 0.62 + rand() * 0.62;
+      angles.push({
+        x: cx + Math.cos(a) * rx * jitter,
+        y: cy + Math.sin(a) * ry * jitter,
+      });
+    }
+    for (let ox = -size; ox <= size; ox += size) {
+      for (let oy = -size; oy <= size; oy += size) {
+        ctx.beginPath();
+        const last = angles[angles.length - 1];
+        const first = angles[0];
+        ctx.moveTo((last.x + first.x) * 0.5 + ox, (last.y + first.y) * 0.5 + oy);
+        for (let i = 0; i < angles.length; i++) {
+          const curr = angles[i];
+          const next = angles[(i + 1) % angles.length];
+          ctx.quadraticCurveTo(curr.x + ox, curr.y + oy, (curr.x + next.x) * 0.5 + ox, (curr.y + next.y) * 0.5 + oy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+  };
+
+  // Dark charcoal urban patches
+  for (let i = 0; i < 28; i++) {
+    drawBlob(cCtx, rand() * size, rand() * size, 64 + rand() * 76, 48 + rand() * 68, '#2b2f33');
+  }
+  // Obsidian contrast shapes
+  for (let i = 0; i < 22; i++) {
+    drawBlob(cCtx, rand() * size, rand() * size, 42 + rand() * 52, 32 + rand() * 44, '#14171a');
+  }
+  // Light/white phosphor blobs (drawn identically onto BOTH colorCanvas & glowCanvas!)
+  for (let i = 0; i < 24; i++) {
+    const cx = rand() * size;
+    const cy = rand() * size;
+    const rx = 44 + rand() * 56;
+    const ry = 32 + rand() * 46;
+    const points = 11;
+    const angles = [];
+    for (let k = 0; k < points; k++) {
+      const a = (k / points) * Math.PI * 2;
+      const jitter = 0.65 + rand() * 0.58;
+      angles.push({ x: cx + Math.cos(a) * rx * jitter, y: cy + Math.sin(a) * ry * jitter });
+    }
+    [
+      [cCtx, '#e4ece9'],
+      [gCtx, '#4cff8f'],
+    ].forEach(([ctx, col]) => {
+      for (let ox = -size; ox <= size; ox += size) {
+        for (let oy = -size; oy <= size; oy += size) {
+          ctx.beginPath();
+          const last = angles[angles.length - 1];
+          const first = angles[0];
+          ctx.moveTo((last.x + first.x) * 0.5 + ox, (last.y + first.y) * 0.5 + oy);
+          for (let k = 0; k < angles.length; k++) {
+            const curr = angles[k];
+            const next = angles[(k + 1) % angles.length];
+            ctx.quadraticCurveTo(curr.x + ox, curr.y + oy, (curr.x + next.x) * 0.5 + ox, (curr.y + next.y) * 0.5 + oy);
+          }
+          ctx.closePath();
+          ctx.fillStyle = col;
+          ctx.fill();
+        }
+      }
+    });
+  }
+
+  const map = new THREE.CanvasTexture(colorCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(1.35, 1.15);
+  map.anisotropy = 8;
+
+  const emissiveMap = new THREE.CanvasTexture(glowCanvas);
+  emissiveMap.colorSpace = THREE.SRGBColorSpace;
+  emissiveMap.wrapS = THREE.RepeatWrapping;
+  emissiveMap.wrapT = THREE.RepeatWrapping;
+  emissiveMap.repeat.set(1.35, 1.15);
+  emissiveMap.anisotropy = 8;
+
+  return { map, emissiveMap };
+}
+
+/**
  * Generates perforated vintage leather texture for the Bapesta toebox vamp
  */
 export function createPerforatedLeatherTextures(baseHex = '#ede8dc') {
@@ -237,7 +351,7 @@ export function createTongueLabelTexture(bgHex = '#f1ece0', fgHex = '#151612', a
 
   ctx.fillStyle = fgHex;
   ctx.font = '700 28px monospace';
-  ctx.fillText('069 · ARCHIVE 2005', 256, 444);
+  ctx.fillText('069 · BAPEBOY069', 256, 444);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

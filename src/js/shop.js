@@ -1,16 +1,20 @@
 import { SITE_CONFIG } from '../config/site.js';
+import { FIT_BREAKDOWNS } from '../data/products.js';
 import {
-  addOrder,
   escapeHtml,
   formatEur,
-  getCart,
   getProducts,
-  saveCart,
+  getVintedSnapshot,
+  getWatchlist,
+  normalizeClientVintedItems,
+  saveVintedSnapshot,
+  saveWatchlist,
   showToast,
 } from './storage.js';
 
-export function initShop({ onRequestPiece, onOrdersUpdated }) {
+export function initShop({ onRequestPiece, onSyncMetaChanged }) {
   const grid = document.getElementById('productGrid');
+  const lookbookGrid = document.getElementById('lookbookGrid');
   const filterWrap = document.getElementById('shopCategoryFilters');
   const searchInput = document.getElementById('shopSearchInput');
   const sortSelect = document.getElementById('shopSortSelect');
@@ -21,10 +25,107 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
   const cartFooter = document.getElementById('cartFooter');
   const quickViewModal = document.getElementById('quickViewModal');
   const quickViewContent = document.getElementById('quickViewContent');
+  const statusText = document.getElementById('vintedStatusText');
+  const statusDot = document.getElementById('vintedStatusDot');
+  const refreshBtn = document.getElementById('vintedRefreshBtn');
 
   let activeCategory = 'Alle';
   let searchQuery = '';
   let sortBy = 'featured';
+  let lastApiMeta = {
+    syncMode: getVintedSnapshot().syncMode,
+    syncedAt: getVintedSnapshot().syncedAt,
+    hasKv: false,
+    hasAutoApi: false,
+  };
+
+  function formatSyncLabel(meta, count) {
+    if (meta.syncMode === 'live-api' || meta.syncMode === 'manual-sync') {
+      const timeStr = meta.syncedAt
+        ? new Date(meta.syncedAt).toLocaleString('de-DE', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+        : 'aktuell';
+      const label = meta.syncMode === 'live-api' ? 'Live-API Sync' : 'Vinted Sync';
+      return `${label} · ${count} Pieces · Stand ${timeStr}`;
+    }
+    return `Vinted Vault @${SITE_CONFIG.vinted.username} · ${count} Archive Highlights · Direkt-Weiterleitung`;
+  }
+
+  function updateStatusBar() {
+    const items = getProducts();
+    if (statusText) statusText.textContent = formatSyncLabel(lastApiMeta, items.length);
+    if (statusDot) {
+      const isLive = lastApiMeta.syncMode === 'live-api' || lastApiMeta.syncMode === 'manual-sync';
+      statusDot.classList.toggle('vinted-live-dot--synced', isLive);
+    }
+    if (onSyncMetaChanged) onSyncMetaChanged(lastApiMeta);
+  }
+
+  async function fetchLiveVinted({ forceRefresh = false, silent = true } = {}) {
+    if (refreshBtn && forceRefresh) {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Prüfe…';
+    }
+    try {
+      const url = forceRefresh ? `${SITE_CONFIG.vinted.apiEndpoint}?refresh=1` : SITE_CONFIG.vinted.apiEndpoint;
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        // Lokaler vite dev ohne Serverless-Runtime — lokale/kuratierte Daten sauber beibehalten
+        updateStatusBar();
+        return lastApiMeta;
+      }
+      const data = await res.json();
+      if (data?.ok && Array.isArray(data.items) && data.items.length > 0) {
+        const currentLocal = getVintedSnapshot();
+        const serverIsLive = data.syncMode === 'live-api' || data.syncMode === 'manual-sync';
+        const localIsManual = currentLocal.syncMode === 'manual-sync';
+
+        // Server-Live-Daten überschreiben Fallback; lokaler Admin-Sync bleibt erhalten, falls Server noch Fallback sendet
+        if (serverIsLive || !localIsManual) {
+          const normalized = normalizeClientVintedItems(data.items);
+          saveVintedSnapshot({
+            syncMode: data.syncMode || 'curated-fallback',
+            syncedAt: data.syncedAt || null,
+            items: normalized,
+          });
+        }
+
+        lastApiMeta = {
+          syncMode: serverIsLive ? data.syncMode : currentLocal.syncMode,
+          syncedAt: serverIsLive ? data.syncedAt : currentLocal.syncedAt,
+          hasKv: Boolean(data.hasKv),
+          hasAutoApi: Boolean(data.hasAutoApi),
+          autoError: data.autoError || null,
+        };
+        renderCategoryFilters();
+        renderProducts();
+        renderWatchlist();
+        updateStatusBar();
+        if (!silent) {
+          showToast(
+            serverIsLive
+              ? `Vinted Vault aktualisiert (${data.items.length} Artikel live).`
+              : 'Vinted Vault aktuell (Hybrid A+C bereit).'
+          );
+        }
+      }
+    } catch {
+      updateStatusBar();
+      if (!silent) showToast('Vinted-Schrank direkt über vinted.de erreichbar.');
+    } finally {
+      if (refreshBtn && forceRefresh) {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Sync prüfen';
+      }
+    }
+    return lastApiMeta;
+  }
 
   function getFilteredProducts() {
     const products = getProducts();
@@ -37,8 +138,8 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
       return (
         p.name.toLowerCase().includes(q) ||
         (p.brand || '').toLowerCase().includes(q) ||
-        (p.era || '').toLowerCase().includes(q) ||
         (p.category || '').toLowerCase().includes(q) ||
+        (p.size || '').toLowerCase().includes(q) ||
         (p.description || '').toLowerCase().includes(q)
       );
     });
@@ -54,6 +155,8 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
     if (!filterWrap) return;
     const products = getProducts();
     const cats = ['Alle', ...new Set(products.map((p) => p.category).filter(Boolean))];
+    if (!cats.includes(activeCategory)) activeCategory = 'Alle';
+
     filterWrap.innerHTML = cats
       .map(
         (cat) => `
@@ -75,67 +178,78 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
   function renderProducts() {
     if (!grid) return;
     const list = getFilteredProducts();
+    const savedIds = new Set(getWatchlist());
 
     if (!list.length) {
       grid.innerHTML = `
-        <div class="package-card" style="grid-column: 1 / -1; text-align:center; padding:48px 24px;">
+        <div class="package-card" style="grid-column: 1 / -1; text-align:center; padding:44px 24px;">
           <div>
-            <p class="eyebrow" style="margin-bottom:12px;">Kein Treffer im aktuellen Drop</p>
-            <h3 class="display-h3" style="margin-bottom:10px;">Dieses Piece ist aktuell nicht gelistet.</h3>
-            <p class="lead-copy" style="margin:0 auto 20px;">Jeremy sourct gesuchte Vintage-BAPE- &amp; Designer-Stücke individuell auf Anfrage.</p>
-            <a href="#sourcing" class="btn btn-primary" id="emptyStateSourceBtn">Jetzt Piece anfragen</a>
+            <h3 class="display-h3" style="margin-bottom:10px;">Aktuell nicht im Vinted-Drop gelistet.</h3>
+            <p class="lead-copy" style="margin:0 auto 20px;">Jeremy sourct gesuchte BAPE-, Purple-Brand- &amp; Designer-Pieces direkt auf Anfrage.</p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <a href="#sourcing" class="btn btn-primary" id="emptyStateSourceBtn">Piece anfragen</a>
+              <a href="${SITE_CONFIG.vinted.profileUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Kompletten Vinted-Schrank öffnen ↗</a>
+            </div>
           </div>
         </div>
       `;
       document.getElementById('emptyStateSourceBtn')?.addEventListener('click', () => {
-        if (onRequestPiece && searchQuery) {
-          onRequestPiece({ model: searchQuery });
-        }
+        if (onRequestPiece && searchQuery) onRequestPiece({ model: searchQuery });
       });
       return;
     }
 
     grid.innerHTML = list
-      .map(
-        (p) => `
-      <article class="product-card" data-product-id="${p.id}">
-        <div class="product-media" data-quickview="${p.id}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} Details öffnen">
+      .map((p) => {
+        const isSaved = savedIds.has(String(p.id));
+        const tagLabel = p.source === 'vinted-live' ? 'VINTED' : '069 TAG';
+        return `
+      <article class="product-card" data-product-id="${escapeHtml(p.id)}">
+        <div class="product-media" data-quickview="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} Details öffnen">
           <picture>
             ${p.image.endsWith('.webp') ? `<source srcset="${escapeHtml(p.image)}" type="image/webp">` : ''}
-            <img src="${escapeHtml(p.fallbackImage || p.image)}" alt="${escapeHtml(p.name)} — ${escapeHtml(p.era || 'Vintage Archive')}" loading="lazy" width="896" height="1200">
+            <img src="${escapeHtml(p.fallbackImage || p.image)}" alt="${escapeHtml(p.name)} — ${escapeHtml(p.brand)}" loading="lazy" width="896" height="1150">
           </picture>
           <div class="product-badges">
-            <span class="archive-lot-chip">${escapeHtml(p.lot || `LOT // ${p.id}`)}</span>
-            <span class="condition-chip">${escapeHtml(p.condition || 'Verified')}</span>
+            <span class="archive-lot-chip">${escapeHtml(p.brand)}</span>
+            <span class="condition-chip">${escapeHtml(p.condition)}</span>
+          </div>
+          <div class="vault-hangtag" aria-hidden="true">
+            <span>${escapeHtml(tagLabel)}</span>
+            <span>${escapeHtml(p.size)}</span>
           </div>
         </div>
         <div class="product-body">
           <div class="product-era-row">
-            <span>${escapeHtml(p.era || 'ARCHIVE')}</span>
-            <span>${escapeHtml(p.size || 'One Size')}</span>
+            <span>${escapeHtml(p.lot || 'VINTED VAULT')}</span>
+            <span>${escapeHtml(p.size)}</span>
           </div>
           <h3 class="product-title">${escapeHtml(p.name)}</h3>
           <p class="product-meta-line">${escapeHtml(p.description)}</p>
           <div class="product-footer">
-            <span class="product-price">${formatEur(p.price)}</span>
+            <span class="product-price">${p.price > 0 ? formatEur(p.price) : 'Auf Vinted'}</span>
             <div class="product-card-actions">
-              <button type="button" class="btn btn-ghost btn-sm" data-quickview="${p.id}">Details</button>
-              <button type="button" class="btn btn-primary btn-sm" data-add-cart="${p.id}" ${p.stock <= 0 ? 'disabled' : ''}>
-                ${p.stock > 0 ? '+ Bag' : 'Sold Out'}
+              <button type="button" class="icon-btn" data-toggle-watch="${escapeHtml(p.id)}" aria-label="${isSaved ? 'Von Merkliste entfernen' : 'Auf Merkliste speichern'}" aria-pressed="${isSaved}" title="Merkliste">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
               </button>
+              <a href="${escapeHtml(p.vintedUrl || SITE_CONFIG.vinted.profileUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Vinted ↗
+              </a>
             </div>
           </div>
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join('');
 
-    grid.querySelectorAll('[data-add-cart]').forEach((btn) => {
-      btn.addEventListener('click', () => addToCart(Number(btn.dataset.addCart)));
+    grid.querySelectorAll('[data-toggle-watch]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleWatchlist(btn.dataset.toggleWatch));
     });
 
     grid.querySelectorAll('[data-quickview]').forEach((el) => {
-      const open = () => openQuickView(Number(el.dataset.quickview));
+      const open = () => openQuickView(el.dataset.quickview);
       el.addEventListener('click', open);
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -146,13 +260,56 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
     });
   }
 
+  function renderLookbook() {
+    if (!lookbookGrid) return;
+    lookbookGrid.innerHTML = FIT_BREAKDOWNS.map(
+      (fit) => `
+      <article class="lookbook-card">
+        <div class="lookbook-media">
+          <picture>
+            <source srcset="${escapeHtml(fit.image)}" type="image/webp">
+            <img src="${escapeHtml(fit.fallbackImage)}" alt="${escapeHtml(fit.title)} — @BapeBoy069 Fit Breakdown" loading="lazy">
+          </picture>
+        </div>
+        <div class="lookbook-body">
+          <h3 class="display-h3" style="font-size:1.12rem;">${escapeHtml(fit.title)}</h3>
+          <ul class="lookbook-pieces">
+            ${fit.pieces
+              .map(
+                (piece) => `
+              <li>
+                <span><strong style="color:var(--ink-primary);">${escapeHtml(piece.name)}</strong></span>
+                <button type="button" data-look-brand="${escapeHtml(piece.brand)}" data-look-model="${escapeHtml(piece.name)}">
+                  Sourcen ↗
+                </button>
+              </li>`
+              )
+              .join('')}
+          </ul>
+        </div>
+      </article>`
+    ).join('');
+
+    lookbookGrid.querySelectorAll('[data-look-model]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (onRequestPiece) {
+          onRequestPiece({
+            brand: btn.dataset.lookBrand,
+            model: btn.dataset.lookModel,
+            notes: 'Direkt aus Jeremys 069 Lookbook / Fit Breakdown angefragt.',
+          });
+        }
+      });
+    });
+  }
+
   function openQuickView(productId) {
-    const product = getProducts().find((p) => p.id === productId);
+    const product = getProducts().find((p) => String(p.id) === String(productId));
     if (!product || !quickViewModal || !quickViewContent) return;
 
     quickViewContent.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-        <span class="eyebrow">${escapeHtml(product.lot || 'ARCHIVE PIECE')} · ${escapeHtml(product.era || 'VINTAGE')}</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <span class="mono-tag" style="color:var(--accent-mint);">${escapeHtml(product.brand)} · ${escapeHtml(product.size)}</span>
         <button type="button" class="icon-btn" id="closeQuickViewBtn" aria-label="Details schließen">&times;</button>
       </div>
       <div class="quickview-grid">
@@ -165,24 +322,26 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
         <div style="display:flex; flex-direction:column; gap:14px;">
           <h3 class="display-h3">${escapeHtml(product.name)}</h3>
           <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;">
-            <span class="product-price" style="font-size:1.6rem;">${formatEur(product.price)}</span>
-            <span class="condition-chip">${escapeHtml(product.condition || 'Archive Verified')}</span>
+            <span class="product-price" style="font-size:1.55rem;">${product.price > 0 ? formatEur(product.price) : 'Preis auf Vinted'}</span>
+            <span class="condition-chip">${escapeHtml(product.condition)}</span>
           </div>
-          <p class="lead-copy" style="font-size:0.94rem;">${escapeHtml(product.description)}</p>
+          <p class="lead-copy" style="font-size:0.93rem;">${escapeHtml(product.description)}</p>
           <ul class="chapter-specs">
-            <li><span>Brand / Label</span><strong>${escapeHtml(product.brand || 'Vintage Archive')}</strong></li>
-            <li><span>Größe</span><strong>${escapeHtml(product.size || 'Standard')}</strong></li>
-            <li><span>Maße &amp; Zubehör</span><strong>${escapeHtml(product.measurements || 'Auf Anfrage')}</strong></li>
-            <li><span>Verfügbarkeit</span><strong>${product.stock > 0 ? `${product.stock}× im Archive Vault` : 'Verkauft'}</strong></li>
+            <li><span>Brand</span><strong>${escapeHtml(product.brand)}</strong></li>
+            <li><span>Größe</span><strong>${escapeHtml(product.size)}</strong></li>
+            <li><span>Vinted Account</span><strong>${SITE_CONFIG.vinted.handle}</strong></li>
+            <li><span>Details</span><strong>${escapeHtml(product.measurements)}</strong></li>
           </ul>
           <div class="legit-box">
-            <strong style="display:block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-brass); margin-bottom:4px;">
-              ✓ 7-Punkte Legit-Check Zertifiziert
+            <strong style="display:block; font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-mint); margin-bottom:4px;">
+              ✓ 7-Punkte Legit-Check &amp; Vinted Käuferschutz
             </strong>
-            ${escapeHtml(product.legitCheck || 'Von Jeremy Tyler Wolfram (@BapeBoy069) persönlich auf Authentizität geprüft.')}
+            ${escapeHtml(product.legitCheck)}
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:8px;">
-            <button type="button" class="btn btn-primary" style="flex:1;" id="qvAddCartBtn">In den Warenkorb</button>
+            <a href="${escapeHtml(product.vintedUrl || SITE_CONFIG.vinted.profileUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
+              Auf Vinted kaufen ↗
+            </a>
             <button type="button" class="btn btn-secondary" id="qvSourceOtherSizeBtn">Andere Größe anfragen</button>
           </div>
         </div>
@@ -192,184 +351,109 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
     openModal(quickViewModal);
 
     document.getElementById('closeQuickViewBtn')?.addEventListener('click', closeAllOverlays);
-    document.getElementById('qvAddCartBtn')?.addEventListener('click', () => {
-      addToCart(product.id);
-      closeAllOverlays();
-      openCart();
-    });
     document.getElementById('qvSourceOtherSizeBtn')?.addEventListener('click', () => {
       closeAllOverlays();
       if (onRequestPiece) {
         onRequestPiece({
-          brand: product.category === 'Bapesta' ? 'Bapesta Sneaker' : 'A Bathing Ape (BAPE)',
-          model: `${product.name} (${product.era})`,
-          category: product.category === 'Bapesta' ? 'Sneaker' : product.category,
+          brand: product.brand,
+          model: product.name,
           notes: `Suche dieses Piece in einer anderen Größe als ${product.size}.`,
         });
       }
     });
   }
 
-  function addToCart(productId) {
-    const product = getProducts().find((p) => p.id === productId);
-    if (!product) return;
-
-    const cart = getCart();
-    const existing = cart.find((item) => item.productId === productId);
-    if (existing) {
-      if (existing.qty >= (product.stock || 1)) {
-        showToast(`Maximale Archive-Stückzahl (${product.stock}) bereits im Warenkorb.`);
-        return;
-      }
-      existing.qty += 1;
+  function toggleWatchlist(productId) {
+    const id = String(productId);
+    const list = getWatchlist();
+    const idx = list.indexOf(id);
+    if (idx === -1) {
+      list.push(id);
+      showToast('Piece auf deiner Vault-Merkliste gespeichert.');
     } else {
-      cart.push({ productId, qty: 1 });
+      list.splice(idx, 1);
+      showToast('Piece von der Merkliste entfernt.');
     }
-    saveCart(cart);
-    renderCart();
-    showToast(`„${product.name}“ zum Archive Bag hinzugefügt.`);
+    saveWatchlist(list);
+    renderProducts();
+    renderWatchlist();
   }
 
-  function updateCartQty(productId, delta) {
+  function renderWatchlist() {
     const products = getProducts();
-    const cart = getCart();
-    const idx = cart.findIndex((i) => i.productId === productId);
-    if (idx === -1) return;
-
-    const product = products.find((p) => p.id === productId);
-    const maxStock = product ? Math.max(1, product.stock) : 1;
-    const nextQty = cart[idx].qty + delta;
-
-    if (nextQty <= 0) {
-      cart.splice(idx, 1);
-    } else {
-      cart[idx].qty = Math.min(nextQty, maxStock);
-    }
-    saveCart(cart);
-    renderCart();
-  }
-
-  function renderCart() {
-    const products = getProducts();
-    const cart = getCart().filter((entry) => products.some((p) => p.id === entry.productId));
-    const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+    const savedIds = getWatchlist().filter((id) => products.some((p) => String(p.id) === String(id)));
 
     if (countBadge) {
-      countBadge.textContent = String(totalCount);
-      countBadge.style.display = totalCount > 0 ? 'grid' : 'none';
+      countBadge.textContent = String(savedIds.length);
+      countBadge.style.display = savedIds.length > 0 ? 'grid' : 'none';
     }
 
     if (!cartBody || !cartFooter) return;
 
-    if (!cart.length) {
+    if (!savedIds.length) {
       cartBody.innerHTML = `
-        <div style="text-align:center; padding:56px 12px; color:var(--ink-secondary);">
-          <p class="mono-tag" style="color:var(--accent-brass); margin-bottom:10px;">ARCHIVE BAG LEER</p>
-          <p style="margin-bottom:20px;">Entdecke kuratierte Vintage-BAPE-Stücke oder stell eine individuelle Piece-Anfrage.</p>
-          <button type="button" class="btn btn-secondary btn-sm" id="cartGoShopBtn">Zum Archive Vault</button>
-        </div>
-      `;
-      cartFooter.innerHTML = '';
-      document.getElementById('cartGoShopBtn')?.addEventListener('click', () => {
-        closeAllOverlays();
-        document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
-      });
-      return;
-    }
-
-    let subtotal = 0;
-    cartBody.innerHTML = cart
-      .map((entry) => {
-        const p = products.find((item) => item.id === entry.productId);
-        if (!p) return '';
-        subtotal += p.price * entry.qty;
-        return `
-        <div class="cart-item">
-          <img src="${escapeHtml(p.fallbackImage || p.image)}" alt="${escapeHtml(p.name)}">
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <span class="mono-tag" style="color:var(--accent-brass); font-size:0.64rem;">${escapeHtml(p.lot || '')} · ${escapeHtml(p.size || '')}</span>
-            <strong style="font-size:0.92rem; line-height:1.25;">${escapeHtml(p.name)}</strong>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
-              <div class="qty-controls">
-                <button type="button" data-cart-dec="${p.id}" aria-label="Menge verringern">−</button>
-                <span class="mono-tag">${entry.qty}</span>
-                <button type="button" data-cart-inc="${p.id}" aria-label="Menge erhöhen">+</button>
-              </div>
-              <strong>${formatEur(p.price * entry.qty)}</strong>
-            </div>
-          </div>
-        </div>`;
-      })
-      .join('');
-
-    cartBody.querySelectorAll('[data-cart-dec]').forEach((btn) =>
-      btn.addEventListener('click', () => updateCartQty(Number(btn.dataset.cartDec), -1))
-    );
-    cartBody.querySelectorAll('[data-cart-inc]').forEach((btn) =>
-      btn.addEventListener('click', () => updateCartQty(Number(btn.dataset.cartInc), 1))
-    );
-
-    const shipping = subtotal >= SITE_CONFIG.shipping.freeThresholdEur ? 0 : SITE_CONFIG.shipping.standardFeeEur;
-    const total = subtotal + shipping;
-    const freeLeft = Math.max(0, SITE_CONFIG.shipping.freeThresholdEur - subtotal);
-
-    cartFooter.innerHTML = `
-      <p class="mono-tag" style="color:${shipping === 0 ? 'var(--accent-camo-bright)' : 'var(--ink-secondary)'}; font-size:0.68rem;">
-        ${
-          shipping === 0
-            ? '✓ Kostenloser versicherter DHL Express Versand freigeschaltet'
-            : `Noch ${formatEur(freeLeft)} bis zum kostenlosen versicherten Versand`
-        }
-      </p>
-      <div class="summary-row"><span>Zwischensumme</span><span>${formatEur(subtotal)}</span></div>
-      <div class="summary-row"><span>${SITE_CONFIG.shipping.carrier}</span><span>${shipping === 0 ? 'Gratis' : formatEur(shipping)}</span></div>
-      <div class="summary-row summary-row--total"><span>Gesamt</span><span>${formatEur(total)}</span></div>
-      <form id="cartCheckoutForm" class="form-grid" style="gap:10px; margin-top:6px;">
-        <input class="input" id="checkoutName" type="text" placeholder="Dein Name" required>
-        <input class="input" id="checkoutContact" type="text" placeholder="Instagram @Handle oder E-Mail" required>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Bestellung verbindlich reservieren</button>
-      </form>
-    `;
-
-    document.getElementById('cartCheckoutForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const customerName = document.getElementById('checkoutName').value.trim();
-      const customerContact = document.getElementById('checkoutContact').value.trim();
-      const orderId = `TD-ORD-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-      const itemsSummary = cart.map((entry) => {
-        const p = products.find((x) => x.id === entry.productId);
-        return { name: p.name, lot: p.lot, size: p.size, qty: entry.qty, price: p.price };
-      });
-
-      addOrder({
-        orderId,
-        createdAt: new Date().toISOString(),
-        customerName,
-        customerContact,
-        items: itemsSummary,
-        total,
-        status: 'Reserviert',
-      });
-
-      saveCart([]);
-      renderCart();
-      if (onOrdersUpdated) onOrdersUpdated();
-
-      cartBody.innerHTML = `
-        <div class="ticket-confirmation" style="margin-top:8px;">
-          <span class="mono-tag" style="color:var(--accent-camo-bright);">✓ ARCHIVE RESERVIERUNG BESTÄTIGT</span>
-          <div class="ticket-id">${orderId}</div>
-          <p style="font-size:0.88rem; color:var(--ink-primary);">
-            Danke ${escapeHtml(customerName)}! Deine Auswahl (${formatEur(total)}) wurde reserviert.
-            Jeremy meldet sich zeitnah über <strong>${escapeHtml(customerContact)}</strong> mit Zahlungslink &amp; DHL-Tracking.
-          </p>
-          <a href="${SITE_CONFIG.socials.instagram.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-            Schneller Abschluss via Instagram @BapeBoy069 ↗
+        <div style="text-align:center; padding:52px 12px; color:var(--ink-secondary);">
+          <p class="mono-tag" style="color:var(--accent-mint); margin-bottom:10px;">MERKLISTE LEER</p>
+          <p style="margin-bottom:20px;">Speichere Pieces aus Jeremys Vinted-Schrank für einen direkten Bundle-Deal per Instagram DM.</p>
+          <a href="${SITE_CONFIG.vinted.profileUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            Vinted-Schrank öffnen ↗
           </a>
         </div>
       `;
       cartFooter.innerHTML = '';
-      showToast(`Reservierung ${orderId} erfolgreich übermittelt!`);
+      return;
+    }
+
+    const items = savedIds.map((id) => products.find((p) => String(p.id) === String(id))).filter(Boolean);
+    const total = items.reduce((sum, p) => sum + (Number(p.price) || 0), 0);
+
+    cartBody.innerHTML = items
+      .map(
+        (p) => `
+      <div class="cart-item">
+        <img src="${escapeHtml(p.fallbackImage || p.image)}" alt="${escapeHtml(p.name)}">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span class="mono-tag" style="color:var(--accent-mint); font-size:0.64rem;">${escapeHtml(p.brand)} · ${escapeHtml(p.size)}</span>
+          <strong style="font-size:0.9rem; line-height:1.25;">${escapeHtml(p.name)}</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; gap:8px;">
+            <strong>${p.price > 0 ? formatEur(p.price) : 'Vinted'}</strong>
+            <div style="display:flex; gap:6px;">
+              <a href="${escapeHtml(p.vintedUrl || SITE_CONFIG.vinted.profileUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Vinted ↗</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-remove-watch="${escapeHtml(p.id)}" aria-label="Entfernen">&times;</button>
+            </div>
+          </div>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    cartBody.querySelectorAll('[data-remove-watch]').forEach((btn) =>
+      btn.addEventListener('click', () => toggleWatchlist(btn.dataset.removeWatch))
+    );
+
+    const dmLines = [
+      `Hey @BapeBoy069 — ich interessiere mich für diese Pieces aus deinem Vinted Vault (${SITE_CONFIG.vinted.handle}):`,
+      ...items.map((p) => `• ${p.name} (${p.size}) — ${p.price > 0 ? formatEur(p.price) : 'Vinted'} (${p.vintedUrl})`),
+    ].join('\n');
+
+    cartFooter.innerHTML = `
+      <div class="summary-row summary-row--total" style="display:flex; justify-content:space-between; font-family:var(--font-display); font-weight:700; font-size:1.1rem;">
+        <span>Auswahl (${items.length})</span>
+        <span>${total > 0 ? formatEur(total) : 'Vinted'}</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="copyBundleDmBtn" style="width:100%;">Bundle-DM Text kopieren</button>
+      <a href="${SITE_CONFIG.socials.instagram.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+        Direkt an @BapeBoy069 auf Instagram ↗
+      </a>
+    `;
+
+    document.getElementById('copyBundleDmBtn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(dmLines);
+        showToast('Bundle-Nachricht kopiert — bereit für Instagram DM!');
+      } catch {
+        showToast('Öffne direkt @BapeBoy069 auf Instagram.');
+      }
     });
   }
 
@@ -394,7 +478,6 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
     document.body.style.overflow = '';
   }
 
-  // Wire controls
   document.getElementById('openCartBtn')?.addEventListener('click', openCart);
   document.getElementById('closeCartBtn')?.addEventListener('click', closeAllOverlays);
   backdrop?.addEventListener('click', closeAllOverlays);
@@ -412,16 +495,24 @@ export function initShop({ onRequestPiece, onOrdersUpdated }) {
     renderProducts();
   });
 
+  refreshBtn?.addEventListener('click', () => fetchLiveVinted({ forceRefresh: true, silent: false }));
+
   renderCategoryFilters();
   renderProducts();
-  renderCart();
+  renderLookbook();
+  renderWatchlist();
+  updateStatusBar();
+  fetchLiveVinted({ forceRefresh: false, silent: true });
 
   return {
     refresh() {
       renderCategoryFilters();
       renderProducts();
-      renderCart();
+      renderWatchlist();
+      updateStatusBar();
     },
+    triggerLiveSync: () => fetchLiveVinted({ forceRefresh: true, silent: false }),
+    getSyncMeta: () => lastApiMeta,
     openCart,
     openModal,
     closeAllOverlays,

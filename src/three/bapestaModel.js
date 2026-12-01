@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {
+  createCityCamoGlowTextures,
   createDubraeTexture,
   createFirstCamoTexture,
   createHeelTabTexture,
@@ -9,14 +10,88 @@ import {
 } from './bapestaTextures.js';
 
 export const BAPESTA_COLORWAYS = {
+  mint069: {
+    id: 'mint069',
+    name: '069 Mint Patent',
+    era: 'SIGNATURE PAIR · @BAPEBOY069',
+    subtitle: 'Mint Teal Patent · Crisp White Vamp · Chrome Dubrae',
+    swatch: ['#3bc8b6', '#f4f7f6', '#c8d2d0'],
+    camoMode: 'none',
+    overlayColor: '#36c2b0',
+    quarterColor: '#f5f8f7',
+    vampColor: '#f5f8f7',
+    staColor: '#36c2b0',
+    eyestayColor: '#36c2b0',
+    midsoleColor: '#f4f7f6',
+    outsoleColor: '#2ea898',
+    laceColor: '#f7faf9',
+    liningColor: '#f1f5f4',
+    tongueColor: '#f5f8f7',
+    heelTabColor: '#36c2b0',
+    heelTabInk: '#f5f8f7',
+    metalColor: '#d7dfe2',
+    metalEtch: '#243130',
+    accentHex: '#4ed8c5',
+    patentClearcoat: 1.0,
+    patentRoughness: 0.08,
+  },
+  cityGlow: {
+    id: 'cityGlow',
+    name: 'City Camo Glow',
+    era: 'GLOW-IN-THE-DARK · 069 NIGHT',
+    subtitle: 'Urban Grey City Camo · Phosphor Green Glow · Black Outsole',
+    swatch: ['#4cff8f', '#5c6266', '#14171a'],
+    camoMode: 'cityGlow',
+    overlayColor: '#ffffff',
+    quarterColor: '#ffffff',
+    vampColor: '#24282b',
+    staColor: '#e6efec',
+    eyestayColor: '#202427',
+    midsoleColor: '#e6ecea',
+    outsoleColor: '#161a1c',
+    laceColor: '#1b1f22',
+    liningColor: '#191c1e',
+    tongueColor: '#25292d',
+    heelTabColor: '#191d20',
+    heelTabInk: '#4cff8f',
+    metalColor: '#cfd8d5',
+    metalEtch: '#15201c',
+    accentHex: '#4cff8f',
+    patentClearcoat: 1.0,
+    patentRoughness: 0.11,
+  },
+  iceGrey: {
+    id: 'iceGrey',
+    name: '069 Ice Grey',
+    era: 'DAILY ROTATION · PURPLE STACK',
+    subtitle: 'Cool Wolf Grey Patent · Crisp White · Silver STA',
+    swatch: ['#8c959b', '#f2f4f5', '#2a2e32'],
+    camoMode: 'none',
+    overlayColor: '#8d969c',
+    quarterColor: '#f2f4f5',
+    vampColor: '#f2f4f5',
+    staColor: '#7a838a',
+    eyestayColor: '#8d969c',
+    midsoleColor: '#f0f2f3',
+    outsoleColor: '#7b848b',
+    laceColor: '#f5f7f8',
+    liningColor: '#eceff1',
+    tongueColor: '#f2f4f5',
+    heelTabColor: '#8d969c',
+    heelTabInk: '#f2f4f5',
+    metalColor: '#dbe0e5',
+    metalEtch: '#2b3036',
+    accentHex: '#9aa4ab',
+    patentClearcoat: 1.0,
+    patentRoughness: 0.09,
+  },
   camo069: {
     id: 'camo069',
-    name: '069 Archive 1st Camo',
+    name: '1st Camo Archive',
     era: '2005 · NIGO ERA',
     subtitle: 'Olive Woodland Patent · Cream STA · Vintage Gum Sole',
     swatch: ['#5d6a3e', '#ede8dc', '#9c6e3b'],
-    useCamoOverlay: true,
-    useCamoQuarter: true,
+    camoMode: 'firstCamo',
     overlayColor: '#ffffff',
     quarterColor: '#ffffff',
     vampColor: '#ede8dc',
@@ -34,84 +109,6 @@ export const BAPESTA_COLORWAYS = {
     accentHex: '#c9a75b',
     patentClearcoat: 1.0,
     patentRoughness: 0.14,
-  },
-  tokyo05: {
-    id: 'tokyo05',
-    name: "Tokyo Patent '05",
-    era: '2005 · HARAJUKU EXCLUSIVE',
-    subtitle: 'Glossy Crimson Patent · Warm Bone · Chrome Dubrae',
-    swatch: ['#a81f24', '#f3eee4', '#d4d6da'],
-    useCamoOverlay: false,
-    useCamoQuarter: false,
-    overlayColor: '#a61b20',
-    quarterColor: '#f3eee5',
-    vampColor: '#f3eee5',
-    staColor: '#a61b20',
-    eyestayColor: '#a61b20',
-    midsoleColor: '#f3efe7',
-    outsoleColor: '#8f171c',
-    laceColor: '#f5f1e8',
-    liningColor: '#221c1c',
-    tongueColor: '#f4f0e8',
-    heelTabColor: '#a61b20',
-    heelTabInk: '#f4f0e8',
-    metalColor: '#d9dde3',
-    metalEtch: '#32363d',
-    accentHex: '#c83b2b',
-    patentClearcoat: 1.0,
-    patentRoughness: 0.08,
-  },
-  y2k06: {
-    id: 'y2k06',
-    name: 'Cotton Candy Y2K',
-    era: '2006 · PHARRELL ERA',
-    subtitle: 'Glacier Sky Patent · Vintage Blush · Crisp White Sole',
-    swatch: ['#69b3d6', '#e6a8b8', '#f6f4ef'],
-    useCamoOverlay: false,
-    useCamoQuarter: false,
-    overlayColor: '#69b3d6',
-    quarterColor: '#e8adb9',
-    vampColor: '#f5f3ee',
-    staColor: '#f7f5f0',
-    eyestayColor: '#69b3d6',
-    midsoleColor: '#f5f3ee',
-    outsoleColor: '#69b3d6',
-    laceColor: '#e8adb9',
-    liningColor: '#f5f3ee',
-    tongueColor: '#f6f4ef',
-    heelTabColor: '#e8adb9',
-    heelTabInk: '#1b2630',
-    metalColor: '#e0e4ea',
-    metalEtch: '#3c4856',
-    accentHex: '#69b3d6',
-    patentClearcoat: 1.0,
-    patentRoughness: 0.07,
-  },
-  onyx: {
-    id: 'onyx',
-    name: 'Phantom Onyx Vault',
-    era: '2007 · STEALTH ARCHIVE',
-    subtitle: 'Mirror Obsidian Patent · Brushed Gold STA · Dark Gum',
-    swatch: ['#151715', '#c9a75b', '#3a342a'],
-    useCamoOverlay: false,
-    useCamoQuarter: false,
-    overlayColor: '#141614',
-    quarterColor: '#232622',
-    vampColor: '#1b1d1a',
-    staColor: '#cfa954',
-    eyestayColor: '#141614',
-    midsoleColor: '#181a17',
-    outsoleColor: '#4c3824',
-    laceColor: '#1d1f1c',
-    liningColor: '#161816',
-    tongueColor: '#1c1e1b',
-    heelTabColor: '#cfa954',
-    heelTabInk: '#141614',
-    metalColor: '#d9b560',
-    metalEtch: '#4a3912',
-    accentHex: '#c9a75b',
-    patentClearcoat: 1.0,
-    patentRoughness: 0.09,
   },
 };
 
@@ -413,7 +410,7 @@ function createConformalSTAGeometry(side = 1) {
  * Builds the complete sculptural 3D Vintage Bapesta Low Sneaker with live colorway switching
  * and exploded-layer animation handles!
  */
-export function createBapestaSneaker(initialColorwayId = 'camo069') {
+export function createBapestaSneaker(initialColorwayId = 'mint069') {
   const root = new THREE.Group();
   root.name = 'BapestaLowFS001';
 
@@ -426,7 +423,10 @@ export function createBapestaSneaker(initialColorwayId = 'camo069') {
 
   // Shared procedural textures
   const camoTexture = createFirstCamoTexture();
-  const perfBase = createPerforatedLeatherTextures('#ede8dc');
+  const cityGlowTextures = createCityCamoGlowTextures();
+  const perfBase = createPerforatedLeatherTextures('#f5f8f7');
+  let activeColorwayId = initialColorwayId;
+  let glowActive = false;
 
   // Materials registry for instant smooth colorway updates
   const mats = {
@@ -923,20 +923,56 @@ export function createBapestaSneaker(initialColorwayId = 'camo069') {
   // =========================================================================
   // LIVE COLORWAY SWITCHER API
   // =========================================================================
-  function setColorway(colorwayId) {
-    const cw = BAPESTA_COLORWAYS[colorwayId] || BAPESTA_COLORWAYS.camo069;
+  function applyGlowState() {
+    const cw = BAPESTA_COLORWAYS[activeColorwayId] || BAPESTA_COLORWAYS.mint069;
+    const isCityGlow = cw.camoMode === 'cityGlow';
 
-    mats.overlay.map = cw.useCamoOverlay ? camoTexture : null;
+    if (isCityGlow) {
+      mats.overlay.emissive.set('#4cff8f');
+      mats.overlay.emissiveMap = cityGlowTextures.emissiveMap;
+      mats.overlay.emissiveIntensity = glowActive ? 1.55 : 0.22;
+
+      mats.quarter.emissive.set('#4cff8f');
+      mats.quarter.emissiveMap = cityGlowTextures.emissiveMap;
+      mats.quarter.emissiveIntensity = glowActive ? 1.45 : 0.20;
+    } else {
+      mats.overlay.emissive.set('#000000');
+      mats.overlay.emissiveMap = null;
+      mats.overlay.emissiveIntensity = 0;
+
+      mats.quarter.emissive.set('#000000');
+      mats.quarter.emissiveMap = null;
+      mats.quarter.emissiveIntensity = 0;
+    }
+
+    mats.sta.emissive.set(isCityGlow ? '#4cff8f' : '#4ed8c5');
+    mats.sta.emissiveIntensity = glowActive ? (isCityGlow ? 0.55 : 0.35) : 0;
+
+    mats.overlay.needsUpdate = true;
+    mats.quarter.needsUpdate = true;
+    mats.sta.needsUpdate = true;
+  }
+
+  function setColorway(colorwayId) {
+    const cw = BAPESTA_COLORWAYS[colorwayId] || BAPESTA_COLORWAYS.mint069;
+    activeColorwayId = cw.id;
+
+    const mapTex =
+      cw.camoMode === 'cityGlow'
+        ? cityGlowTextures.map
+        : cw.camoMode === 'firstCamo'
+          ? camoTexture
+          : null;
+
+    mats.overlay.map = mapTex;
     mats.overlay.color.set(cw.overlayColor);
     mats.overlay.clearcoat = cw.patentClearcoat;
     mats.overlay.roughness = cw.patentRoughness;
-    mats.overlay.needsUpdate = true;
 
-    mats.quarter.map = cw.useCamoQuarter ? camoTexture : null;
+    mats.quarter.map = mapTex;
     mats.quarter.color.set(cw.quarterColor);
     mats.quarter.clearcoat = cw.patentClearcoat;
     mats.quarter.roughness = cw.patentRoughness + 0.02;
-    mats.quarter.needsUpdate = true;
 
     const newPerf = createPerforatedLeatherTextures(cw.vampColor);
     if (mats.vamp.map) mats.vamp.map.dispose();
@@ -955,7 +991,10 @@ export function createBapestaSneaker(initialColorwayId = 'camo069') {
     mats.metal.color.set(cw.metalColor);
 
     if (mats.midsoleEmboss.map) mats.midsoleEmboss.map.dispose();
-    mats.midsoleEmboss.map = createMidsoleEmbossTexture(cw.midsoleColor, cw.heelTabInk === '#1b1d17' ? '#cbc2ae' : '#4a4a4a');
+    mats.midsoleEmboss.map = createMidsoleEmbossTexture(
+      cw.midsoleColor,
+      cw.id === 'camo069' ? '#cbc2ae' : '#c6d1cf'
+    );
     mats.midsoleEmboss.needsUpdate = true;
 
     if (mats.heelTab.map) mats.heelTab.map.dispose();
@@ -963,12 +1002,23 @@ export function createBapestaSneaker(initialColorwayId = 'camo069') {
     mats.heelTab.needsUpdate = true;
 
     if (mats.tongueLabel.map) mats.tongueLabel.map.dispose();
-    mats.tongueLabel.map = createTongueLabelTexture(cw.tongueColor, cw.heelTabInk === '#f4f0e8' ? '#171717' : cw.heelTabInk, cw.accentHex);
+    mats.tongueLabel.map = createTongueLabelTexture(
+      cw.tongueColor,
+      cw.id === 'cityGlow' ? '#e8f5ef' : '#141818',
+      cw.accentHex
+    );
     mats.tongueLabel.needsUpdate = true;
 
     if (mats.dubrae.map) mats.dubrae.map.dispose();
     mats.dubrae.map = createDubraeTexture(cw.metalColor, cw.metalEtch);
     mats.dubrae.needsUpdate = true;
+
+    applyGlowState();
+  }
+
+  function setGlowMode(enabled) {
+    glowActive = Boolean(enabled);
+    applyGlowState();
   }
 
   /** Smooth subtle architectural explode effect (0 = assembled, 1 = showcase separation) */
@@ -987,6 +1037,7 @@ export function createBapestaSneaker(initialColorwayId = 'camo069') {
   return {
     root,
     setColorway,
+    setGlowMode,
     setExplodeAmount,
     colorways: BAPESTA_COLORWAYS,
   };

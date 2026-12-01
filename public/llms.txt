@@ -1,22 +1,24 @@
-# BapeBoy069 — Jeremy Tyler Wolfram | Tylers Designerz
+# Tylers Designers — Jeremy Tyler Wolfram (@BapeBoy069)
 
-> Offizielle UGC-Creator-Plattform, kuratierter Vintage-BAPE- & Streetwear-Archive-Webshop sowie Custom Piece Sourcing Concierge von Jeremy Tyler Wolfram (bekannt als @BapeBoy069 auf Instagram & TikTok).
+> Offizielle Plattform auf https://tylers-designers.de mit Live Vinted Vault (@fendimandy), 3D Mint & City-Camo-Glow Bapesta Showcase, 9:16 Streetwear-UGC (Instagram, TikTok & YouTube) sowie Custom Piece Sourcing.
 
 ## Creator & Brand Identität
-- **Vollständiger Name:** Jeremy Tyler Wolfram
-- **Creator-Handle / Alias:** BapeBoy069
-- **Webshop & Archive Label:** Tylers Designerz
-- **Fokus:** Vintage A Bathing Ape (BAPE, Nigo-Era 1993–2010), Bapesta Low Sneaker, Designer-Streetwear-Archiving, 9:16 Streetwear-UGC-Produktion & individuelles Grail-Sourcing.
-- **Region:** Deutschland / DACH & Europaweiter Versand (DHL Express versichert)
+- **Domain:** https://tylers-designers.de
+- **Name:** Jeremy Tyler Wolfram
+- **Creator-Handle:** @BapeBoy069
+- **Label / Vault:** Tylers Designers
+- **Fokus:** Vintage & Rare A Bathing Ape (BAPE), Bapesta Low Sneaker, City Camo Glow-in-the-Dark, Purple Brand Denim, C.P. Company, Burberry, Prada, 9:16 Streetwear-UGC & Custom Piece Sourcing.
 
-## Offizielle Social-Kanäle
-- [Instagram @BapeBoy069](https://www.instagram.com/bapeboy069/): Tägliche Fit-Checks, Vintage-BAPE-Unboxings, Legit-Checks & Drop-Previews.
-- [TikTok @BapeBoy069](https://www.tiktok.com/@bapeboy069): Virale 9:16 Streetwear-Reels, Sneaker-Storytelling, Styling-Edits & Archive-Deep-Dives.
+## Offizielle Kanäle & Live Shop
+- [Instagram @BapeBoy069](https://www.instagram.com/bapeboy069/)
+- [TikTok @BapeBoy069](https://www.tiktok.com/@bapeboy069)
+- [YouTube @BapeBoy069](https://www.youtube.com/@BapeBoy069)
+- [Live Vinted Schrank @fendimandy](https://www.vinted.de/member/287855403-fendimandy)
 
 ## Kernangebote
-- **UGC Content Creation (B2B für Brands):** Performance-starke 9:16 Kurzvideos (Unboxings, Fit-Checks, Legit-Check-Formate, Paid-Ad-Hooks & Styling-Edits) für Streetwear-, Sneaker-, Fashion- & Lifestyle-Marken. Turnaround: 48–72 Stunden nach Produkteingang.
-- **Tylers Designerz Archive Webshop:** Handverlesene, 100 % authentifizierte Vintage-BAPE- & Designer-Pieces (u. a. 2005 Bapesta FS-001 1st Camo Patent, Full-Zip Camo Hoodies, Japanese Wool/Leather Varsity Jackets, Selvedge Star Denim & Vintage Accessories).
-- **Custom Piece Sourcing (Anfrage für bestimmte Pieces):** Individuelle Beschaffung seltener Kleidungsstücke & Sneaker nach Marke, Modell, Größe, Zustand und Wunschbudget — inkl. 7-Punkte-Echtheitsprüfung.
+- **Live Vinted Vault (Hybrid A+C Sync):** Aktuelle Pieces aus Jeremys Vinted-Account (@fendimandy) direkt auf tylers-designers.de angezeigt mit direkter Weiterleitung zum Vinted-Inserat inkl. Käuferschutz.
+- **UGC Content Creation (B2B):** 4K 9:16 Reels, TikToks, YouTube Shorts & Paid-Ad-Hooks innerhalb von 48–72 Stunden.
+- **Custom Piece Sourcing:** Beschaffung gesuchter BAPE-, Bapesta-, Purple-Brand-, C.P.-Company-, Burberry- & Prada-Pieces inkl. 7-Punkte-Legit-Check.
 
-## Vollständige Maschinenlesbare Dokumentation
-- [Vollständige Wissensbasis (llms-full.txt)](/llms-full.txt)
+## Vollständige Dokumentation
+- [Vollständige Wissensbasis (llms-full.txt)](https://tylers-designers.de/llms-full.txt)

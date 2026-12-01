@@ -12,23 +12,31 @@ import { initShop } from './js/shop.js';
 import { initSourcing } from './js/sourcing.js';
 import { initUgcHub } from './js/ugc.js';
 import { initAdmin } from './js/admin.js';
-import { escapeHtml, getSavedTheme, saveTheme, showToast } from './js/storage.js';
+import {
+  escapeHtml,
+  getSavedGlow,
+  getSavedTheme,
+  saveGlow,
+  saveTheme,
+  showToast,
+} from './js/storage.js';
 
 // =========================================================================
-// 1. Dynamic Domain-Ready SEO Canonical / OG Sync
+// 1. Dynamic Domain-Ready SEO Canonical / OG Sync (tylers-designers.de)
 // =========================================================================
 function syncSeoDomainMetadata() {
+  const base = SITE_CONFIG.canonicalUrl || SITE_CONFIG.siteUrl;
   const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.href = `${SITE_CONFIG.siteUrl}/`;
+  if (canonical) canonical.href = `${base}/`;
 
   const ogUrl = document.querySelector('meta[property="og:url"]');
-  if (ogUrl) ogUrl.content = `${SITE_CONFIG.siteUrl}/`;
+  if (ogUrl) ogUrl.content = `${base}/`;
 
   const ogImage = document.querySelector('meta[property="og:image"]');
-  if (ogImage) ogImage.content = `${SITE_CONFIG.siteUrl}/images/og-bapeboy069.jpg`;
+  if (ogImage) ogImage.content = `${base}/images/og-bapeboy069.jpg`;
 
   const twImage = document.querySelector('meta[name="twitter:image"]');
-  if (twImage) twImage.content = `${SITE_CONFIG.siteUrl}/images/og-bapeboy069.jpg`;
+  if (twImage) twImage.content = `${base}/images/og-bapeboy069.jpg`;
 }
 
 // =========================================================================
@@ -38,7 +46,7 @@ const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-m
 let lenis = null;
 if (!reducedMotion) {
   lenis = new Lenis({
-    duration: 1.15,
+    duration: 1.12,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
     touchMultiplier: 1.4,
@@ -52,7 +60,7 @@ if (!reducedMotion) {
 }
 
 // =========================================================================
-// 3. FAQ Accordion Renderer (Mirrors JSON-LD FAQPage Schema for GEO)
+// 3. FAQ Accordion Renderer
 // =========================================================================
 function renderFaq() {
   const faqList = document.getElementById('faqList');
@@ -122,7 +130,7 @@ const sourcingCtrl = initSourcing({
 
 const shopCtrl = initShop({
   onRequestPiece: (prefill) => sourcingCtrl?.prefill(prefill),
-  onOrdersUpdated: () => adminCtrl?.refresh(),
+  onSyncMetaChanged: () => adminCtrl?.refresh(),
 });
 
 initUgcHub({
@@ -133,17 +141,19 @@ initUgcHub({
 
 adminCtrl = initAdmin({
   onProductsChanged: () => shopCtrl.refresh(),
+  onTriggerAutoSync: () => shopCtrl.triggerLiveSync(),
+  getSyncMeta: () => shopCtrl.getSyncMeta(),
 });
 
 // =========================================================================
-// 6. Initialize 3D Vintage Bapesta Scroll Cinema & Colorway Vault Lab
+// 6. Initialize 3D Bapesta Scroll Stage & Colorway Vault Lab
 // =========================================================================
 const CHAPTER_LABELS = [
-  '00 / 04 · BAPEBOY069 VAULT',
-  '01 / 04 · 2002 HARAJUKU SILHOUETTE',
-  '02 / 04 · 3D STA BOLT & PATENT GLOSS',
-  '03 / 04 · LEGIT-CHECK & SOLE PROVENANCE',
-  '04 / 04 · 360° INTERACTIVE VAULT LAB',
+  '00 / 04 · 069 MINT VAULT',
+  '01 / 04 · MINT PATENT SILHOUETTE',
+  '02 / 04 · 3D STA BOLT & GLOSS',
+  '03 / 04 · 7-PUNKTE LEGIT-CHECK',
+  '04 / 04 · 360° COLORWAY LAB',
 ];
 
 const stageCtrl = initBapestaStage({
@@ -153,11 +163,12 @@ const stageCtrl = initBapestaStage({
   },
   onColorwayChange: (cw) => {
     const nameEl = document.getElementById('vaultColorwayName');
-    const eraEl = document.getElementById('vaultColorwayEra');
     const subEl = document.getElementById('vaultColorwaySub');
     if (nameEl) nameEl.textContent = cw.name;
-    if (eraEl) eraEl.textContent = cw.era;
     if (subEl) subEl.textContent = cw.subtitle;
+    document.querySelectorAll('#colorwaySwatches .swatch-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.cw === cw.id);
+    });
   },
 });
 
@@ -165,7 +176,6 @@ if (lenis && stageCtrl?.syncScroll) {
   lenis.on('scroll', () => stageCtrl.syncScroll());
 }
 
-// Render live Colorway Swatch buttons inside Chapter 04 Dock
 const swatchesWrap = document.getElementById('colorwaySwatches');
 if (swatchesWrap && stageCtrl) {
   swatchesWrap.innerHTML = Object.values(BAPESTA_COLORWAYS)
@@ -182,9 +192,10 @@ if (swatchesWrap && stageCtrl) {
 
   swatchesWrap.querySelectorAll('.swatch-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      swatchesWrap.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
       stageCtrl.setColorway(btn.dataset.cw);
+      if (btn.dataset.cw === 'cityGlow' && document.documentElement.dataset.glow !== 'on') {
+        applyGlow(true, { silent: true });
+      }
     });
   });
 
@@ -203,7 +214,7 @@ if (swatchesWrap && stageCtrl) {
     const cw = stageCtrl.getColorway();
     sourcingCtrl?.prefill({
       brand: 'Bapesta Sneaker',
-      model: `Bapesta Low FS-001 — ${cw.name} (${cw.era})`,
+      model: `Bapesta Low — ${cw.name}`,
       category: 'Sneaker',
       notes: `Direkt aus dem 3D Bapesta Vault Lab angefragt (${cw.subtitle}).`,
     });
@@ -211,27 +222,101 @@ if (swatchesWrap && stageCtrl) {
 }
 
 // =========================================================================
-// 7. Theme Toggle (Harajuku Obsidian Dark <-> Archival Print Light)
+// 7. BULLETPROOF Dark/Light Mode + City-Camo Glow-in-the-Dark Toggle
+//    Works 100% deterministically regardless of prefers-reduced-motion!
 // =========================================================================
-const themeToggle = document.getElementById('themeToggleBtn');
-const iconSun = document.getElementById('themeIconSun');
-const iconMoon = document.getElementById('themeIconMoon');
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+const glowToggleBtns = document.querySelectorAll('[data-toggle-glow]');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  saveTheme(theme);
-  const isLight = theme === 'light';
-  if (iconSun) iconSun.style.display = isLight ? 'none' : 'block';
-  if (iconMoon) iconMoon.style.display = isLight ? 'block' : 'none';
-  stageCtrl?.setTheme(theme);
+function applyTheme(theme, { silent = true } = {}) {
+  const normalized = theme === 'light' ? 'light' : 'dark';
+  const root = document.documentElement;
+
+  // Instant zero-lag snap regardless of prefers-reduced-motion
+  root.classList.add('is-theme-switching');
+  root.setAttribute('data-theme', normalized);
+  root.style.colorScheme = normalized;
+  if (normalized === 'light') {
+    root.setAttribute('data-glow', 'off');
+    glowToggleBtns.forEach((b) => {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+  }
+  saveTheme(normalized);
+
+  if (themeToggleBtn) {
+    const isLight = normalized === 'light';
+    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+    themeToggleBtn.setAttribute('aria-label', isLight ? 'Zu Dark Mode wechseln' : 'Zu Light Mode wechseln');
+  }
+
+  if (themeMeta) {
+    themeMeta.content = normalized === 'light' ? '#ede8df' : '#080b0b';
+  }
+
+  // Force synchronous reflow so all CSS vars & WebGL lighting repaint on this exact frame
+  void root.offsetHeight;
+  stageCtrl?.setTheme(normalized);
+  if (normalized === 'light') stageCtrl?.setGlow(false);
+
+  requestAnimationFrame(() => {
+    root.classList.remove('is-theme-switching');
+  });
+
+  if (!silent) {
+    showToast(normalized === 'light' ? 'Tartan Canvas Light aktiviert' : '069 Obsidian Dark aktiviert');
+  }
 }
 
-applyTheme(getSavedTheme());
+function applyGlow(enabled, { silent = true } = {}) {
+  const next = Boolean(enabled);
+  const root = document.documentElement;
+  if (next && root.getAttribute('data-theme') === 'light') {
+    applyTheme('dark', { silent: true });
+  }
+  root.setAttribute('data-glow', next ? 'on' : 'off');
+  saveGlow(next);
 
-themeToggle?.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  applyTheme(next);
-  showToast(next === 'light' ? 'Archival Print Mode aktiviert' : 'Harajuku Obsidian Mode aktiviert');
+  glowToggleBtns.forEach((b) => {
+    b.classList.toggle('is-active', next);
+    b.setAttribute('aria-pressed', String(next));
+  });
+
+  if (themeMeta && root.getAttribute('data-theme') !== 'light') {
+    themeMeta.content = next ? '#050807' : '#080b0b';
+  }
+
+  stageCtrl?.setGlow(next);
+
+  if (!silent) {
+    showToast(next ? 'City-Camo Glow Mode aktiviert' : 'Glow Mode deaktiviert');
+  }
+}
+
+// Initialize deterministically on boot
+applyTheme(getSavedTheme(), { silent: true });
+if (getSavedTheme() === 'dark' && getSavedGlow()) {
+  applyGlow(true, { silent: true });
+}
+
+themeToggleBtn?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const next = current === 'light' ? 'dark' : 'light';
+  applyTheme(next, { silent: false });
+});
+
+glowToggleBtns.forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isCurrentlyOn = document.documentElement.getAttribute('data-glow') === 'on';
+    applyGlow(!isCurrentlyOn, { silent: false });
+    if (!isCurrentlyOn && stageCtrl) {
+      stageCtrl.setColorway('cityGlow');
+    }
+  });
 });
 
 // =========================================================================

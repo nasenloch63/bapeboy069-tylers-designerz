@@ -32,8 +32,10 @@ export function initSourcing({ onRequestSubmitted }) {
       const val = chip.dataset.brand;
       if (brandInput) brandInput.value = val;
       syncBrandChips(val);
-      if (val === 'Bapesta Sneaker' && categorySelect) {
-        categorySelect.value = 'Sneaker';
+      if (categorySelect) {
+        if (val === 'Bapesta Sneaker') categorySelect.value = 'Sneaker';
+        else if (val === 'Purple Brand') categorySelect.value = 'Denim / Pants';
+        else if (val === 'Burberry' || val === 'Prada') categorySelect.value = 'Accessory / Bag';
       }
     });
   });
@@ -72,6 +74,7 @@ export function initSourcing({ onRequestSubmitted }) {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!form.reportValidity()) return;
     const ticketId = `TD-REQ-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     const payload = {
       ticketId,
@@ -110,12 +113,12 @@ export function initSourcing({ onRequestSubmitted }) {
       confirmationBox.hidden = false;
       confirmationBox.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <span class="mono-tag" style="color:var(--accent-camo-bright);">✓ PIECE-ANFRAGE IM CONCIERGE EINGEGANGEN</span>
+          <span class="mono-tag" style="color:var(--accent-mint);">✓ PIECE-ANFRAGE IM CONCIERGE EINGEGANGEN</span>
           <span class="ticket-id">${ticketId}</span>
         </div>
         <p style="font-size:0.9rem; color:var(--ink-primary);">
           Gespeichert für <strong>${escapeHtml(payload.brand)} — ${escapeHtml(payload.model)}</strong> (${escapeHtml(payload.size)}).
-          Jeremy prüft verfügbare Japan- &amp; EU-Archive und meldet sich über <strong>${escapeHtml(payload.contact)}</strong>.
+          Jeremy prüft verfügbare EU- &amp; Japan-Archive und meldet sich über <strong>${escapeHtml(payload.contact)}</strong>.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" class="btn btn-secondary btn-sm" id="copyDmSummaryBtn">DM-Text kopieren</button>

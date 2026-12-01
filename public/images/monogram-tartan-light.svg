@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    
+    <!-- Fine diagonal twill weave -->
+    <pattern id="twill" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(20,24,22,0.025)" stroke-width="1"/>
+    </pattern>
+    
+  <g id="ape">
+    <!-- Refined geometric archival Ape-Head silhouette (minimal luxury monogram style) -->
+    <path d="M0 -24 C-11 -24 -19 -17 -20 -8 C-25 -7 -27 -2 -25 3 C-23 7 -20 8 -18 8 C-16 17 -10 24 0 24 C10 24 16 17 18 8 C20 8 23 7 25 3 C27 -2 25 -7 20 -8 C19 -17 11 -24 0 -24 Z" fill="rgba(230,224,213,0.9)" stroke="rgba(28,34,32,0.52)" stroke-width="1.35" stroke-linejoin="round"/>
+    <!-- Inner brow & face mask cutout -->
+    <path d="M-12 -6 C-12 -13 -5 -16 0 -12 C5 -16 12 -13 12 -6 C12 -1 14 2 14 7 C14 14 8 18 0 18 C-8 18 -14 14 -14 7 C-14 2 -12 -1 -12 -6 Z" fill="rgba(242,238,231,0.95)" stroke="rgba(28,34,32,0.52)" stroke-width="0.95"/>
+    <!-- Minimalist brow eyes & muzzle line -->
+    <ellipse cx="-5.2" cy="-4.5" rx="2.3" ry="1.8" fill="rgba(28,34,32,0.52)"/>
+    <ellipse cx="5.2" cy="-4.5" rx="2.3" ry="1.8" fill="rgba(28,34,32,0.52)"/>
+    <path d="M-4 3.5 Q0 1.5 4 3.5" fill="none" stroke="rgba(28,34,32,0.52)" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M-7 9.5 Q0 13.5 7 9.5" fill="none" stroke="rgba(28,34,32,0.52)" stroke-width="1.25" stroke-linecap="round"/>
+  </g>
+
+    
+  <g id="sta">
+    <!-- Iconic Shooting-Star Lightning Bolt (STA) monogram emblem -->
+    <path d="M-10 -15 L-6.2 -5.2 L4.2 -4.5 L-3.8 2.2 L-1.2 12.6 L-10 6.8 L-18.8 12.6 L-16.2 2.2 L-24.2 -4.5 L-13.8 -5.2 Z" fill="rgba(26,138,124,0.18)" stroke="rgba(28,34,32,0.50)" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="M-1 -2.5 L15.5 -8.8 L11.6 -0.2 L25 -5.8 L4.5 7.5 L8.2 1.2 Z" fill="rgba(26,138,124,0.30)" stroke="rgba(28,34,32,0.50)" stroke-width="1.1" stroke-linejoin="round"/>
+  </g>
+
+    
+  <g id="dia">
+    <path d="M0 -7 L5.5 0 L0 7 L-5.5 0 Z" fill="none" stroke="rgba(148,48,50,0.38)" stroke-width="1.1"/>
+    <circle cx="0" cy="0" r="1.4" fill="rgba(148,48,50,0.38)"/>
+  </g>
+
+  </defs>
+
+  <!-- Base ground -->
+  <rect width="240" height="240" fill="#ede8df"/>
+  <rect width="240" height="240" fill="url(#twill)"/>
+
+  <!-- Layer 1: Burberry-inspired Tartan Karo Plaid (broad shadow bands + double stripes + thin crimson/mint thread) -->
+  <g opacity="0.52">
+    <!-- Broad intersecting dark bands -->
+    <rect x="0" y="0" width="240" height="36" fill="rgba(42,38,32,0.05)"/>
+    <rect x="0" y="120" width="240" height="24" fill="rgba(42,38,32,0.05)"/>
+    <rect x="0" y="0" width="36" height="240" fill="rgba(42,38,32,0.05)"/>
+    <rect x="120" y="0" width="24" height="240" fill="rgba(42,38,32,0.05)"/>
+
+    <!-- Triple heritage pinstripe set (horizontal) -->
+    <line x1="0" y1="10" x2="240" y2="10" stroke="rgba(78,66,52,0.14)" stroke-width="1.2"/>
+    <line x1="0" y1="18" x2="240" y2="18" stroke="rgba(78,66,52,0.14)" stroke-width="2.2"/>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="rgba(78,66,52,0.14)" stroke-width="1.2"/>
+
+    <!-- Triple heritage pinstripe set (vertical) -->
+    <line x1="10" y1="0" x2="10" y2="240" stroke="rgba(78,66,52,0.14)" stroke-width="1.2"/>
+    <line x1="18" y1="0" x2="18" y2="240" stroke="rgba(78,66,52,0.14)" stroke-width="2.2"/>
+    <line x1="26" y1="0" x2="26" y2="240" stroke="rgba(78,66,52,0.14)" stroke-width="1.2"/>
+
+    <!-- Fine center accent thread (classic scarf crimson + 069 mint hint) -->
+    <line x1="0" y1="132" x2="240" y2="132" stroke="rgba(162,42,46,0.22)" stroke-width="1.4"/>
+    <line x1="132" y1="0" x2="132" y2="240" stroke="rgba(162,42,46,0.22)" stroke-width="1.4"/>
+    <line x1="0" y1="74" x2="240" y2="74" stroke="rgba(26,138,124,0.18)" stroke-width="0.9" stroke-dasharray="4 4"/>
+    <line x1="74" y1="0" x2="74" y2="240" stroke="rgba(26,138,124,0.18)" stroke-width="0.9" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Layer 2: LV / Gucci-style Repeating Diagonal Interlocking Ape + STA Monogram -->
+  <g opacity="0.26">
+    <use href="#ape" transform="translate(66, 66) rotate(-10) scale(0.92)"/>
+    <use href="#ape" transform="translate(186, 186) rotate(-10) scale(0.92)"/>
+    <use href="#sta" transform="translate(184, 66) rotate(-8) scale(0.92)"/>
+    <use href="#sta" transform="translate(64, 186) rotate(-8) scale(0.92)"/>
+    <!-- Luxury quatrefoil/diamond anchors at tile boundaries & center -->
+    <use href="#dia" transform="translate(126, 126)"/>
+    <use href="#dia" transform="translate(6, 126)"/>
+    <use href="#dia" transform="translate(126, 6)"/>
+    <use href="#dia" transform="translate(6, 6)"/>
+  </g>
+</svg>

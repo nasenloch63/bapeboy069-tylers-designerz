@@ -1,5 +1,5 @@
-# Robots & AI Discovery Policy — BapeBoy069 / Tylers Designerz
-# Search engines and AI answer engines are explicitly welcomed to index public creator, archive & sourcing pages.
+# Robots & AI Discovery Policy — Tylers Designers / @BapeBoy069
+# https://tylers-designers.de
 
 User-agent: *
 Allow: /
@@ -25,5 +25,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-# Update domain when final custom domain is attached:
-Sitemap: https://v0-tylers-designerz-website.vercel.app/sitemap.xml
+Sitemap: https://tylers-designers.de/sitemap.xml

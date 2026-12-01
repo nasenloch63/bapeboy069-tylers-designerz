@@ -46,21 +46,21 @@ export function initUgcHub({ openModal, closeAllOverlays, onUgcSubmitted }) {
         <div class="reel-media">
           <picture>
             <source srcset="${escapeHtml(reel.image)}" type="image/webp">
-            <img src="${escapeHtml(reel.fallbackImage)}" alt="${escapeHtml(reel.title)} — UGC von Jeremy Tyler Wolfram (@BapeBoy069)" loading="lazy" width="768" height="1376">
+            <img src="${escapeHtml(reel.fallbackImage)}" alt="${escapeHtml(reel.title)} — @BapeBoy069" loading="lazy" width="768" height="1150">
           </picture>
           <div class="reel-scrim"></div>
           <div class="reel-top-meta">
             <span class="reel-badge">${escapeHtml(reel.badge)}</span>
             <span class="reel-duration">${escapeHtml(reel.duration)}</span>
           </div>
-          <button type="button" class="reel-play-trigger" data-open-reel="${escapeHtml(reel.id)}" aria-label="UGC Case Study ${escapeHtml(reel.title)} ansehen">
+          <button type="button" class="reel-play-trigger" data-open-reel="${escapeHtml(reel.id)}" aria-label="${escapeHtml(reel.title)} ansehen">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <polygon points="6,4 20,12 6,20"/>
             </svg>
           </button>
           <div class="reel-bottom-overlay">
             <p class="reel-hook">${escapeHtml(reel.hook)}</p>
-            <span class="mono-tag" style="color:var(--accent-brass); font-size:0.65rem;">${escapeHtml(reel.platform)}</span>
+            <span class="mono-tag" style="color:var(--accent-mint); font-size:0.64rem;">${escapeHtml(reel.platform)}</span>
           </div>
         </div>
         <div class="reel-body">
@@ -81,18 +81,18 @@ export function initUgcHub({ openModal, closeAllOverlays, onUgcSubmitted }) {
     if (!reel || !reelModal || !reelModalContent) return;
 
     reelModalContent.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-        <span class="eyebrow">${escapeHtml(reel.badge)} · ${escapeHtml(reel.platform)}</span>
-        <button type="button" class="icon-btn" id="closeReelModalBtn" aria-label="Case Study schließen">&times;</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <span class="mono-tag" style="color:var(--accent-mint);">${escapeHtml(reel.badge)} · ${escapeHtml(reel.platform)}</span>
+        <button type="button" class="icon-btn" id="closeReelModalBtn" aria-label="Schließen">&times;</button>
       </div>
       <div class="quickview-grid">
         <div class="quickview-media">
-          <img src="${escapeHtml(reel.fallbackImage)}" alt="${escapeHtml(reel.title)}" style="aspect-ratio:9/14;">
+          <img src="${escapeHtml(reel.fallbackImage)}" alt="${escapeHtml(reel.title)}" style="aspect-ratio:9/13.5;">
         </div>
-        <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
           <h3 class="display-h3">${escapeHtml(reel.title)}</h3>
-          <p class="serif-italic" style="font-size:1.35rem; line-height:1.3;">${escapeHtml(reel.hook)}</p>
-          <p class="lead-copy" style="font-size:0.94rem;">${escapeHtml(reel.summary)}</p>
+          <p class="serif-italic" style="font-size:1.3rem; line-height:1.3;">${escapeHtml(reel.hook)}</p>
+          <p class="lead-copy" style="font-size:0.93rem;">${escapeHtml(reel.summary)}</p>
           <ul class="chapter-specs">
             <li><span>Creator</span><strong>${SITE_CONFIG.creatorFullName} (${SITE_CONFIG.creatorHandleAt})</strong></li>
             <li><span>Produktion</span><strong>${escapeHtml(reel.role)}</strong></li>
@@ -100,9 +100,9 @@ export function initUgcHub({ openModal, closeAllOverlays, onUgcSubmitted }) {
             <li><span>Turnaround</span><strong>${SITE_CONFIG.ugc.turnaround}</strong></li>
           </ul>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:auto;">
-            <button type="button" class="btn btn-primary" style="flex:1;" id="reelBookSimilarBtn">Ähnliches Format buchen</button>
+            <button type="button" class="btn btn-primary" style="flex:1;" id="reelBookSimilarBtn">Format buchen</button>
             <a href="${escapeHtml(reel.socialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Live auf @BapeBoy069 ↗
+              Auf @BapeBoy069 ↗
             </a>
           </div>
         </div>
@@ -122,9 +122,9 @@ export function initUgcHub({ openModal, closeAllOverlays, onUgcSubmitted }) {
       (pkg) => `
       <article class="package-card ${pkg.featured ? 'package-card--featured' : ''}">
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-            <span class="mono-tag" style="color:var(--accent-brass);">${escapeHtml(pkg.code)}</span>
-            <span class="mono-tag" style="color:var(--ink-muted);">Turnaround: ${escapeHtml(pkg.turnaround)}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+            <span class="mono-tag" style="color:var(--accent-mint);">${escapeHtml(pkg.code)}</span>
+            <span class="mono-tag" style="color:var(--ink-muted);">${escapeHtml(pkg.turnaround)}</span>
           </div>
           <h3 class="display-h3" style="margin-bottom:8px;">${escapeHtml(pkg.name)}</h3>
           <p style="font-size:0.86rem; color:var(--ink-secondary);">${escapeHtml(pkg.idealFor)}</p>
@@ -133,7 +133,7 @@ export function initUgcHub({ openModal, closeAllOverlays, onUgcSubmitted }) {
           </ul>
         </div>
         <button type="button" class="btn ${pkg.featured ? 'btn-primary' : 'btn-secondary'}" data-book-pkg="${escapeHtml(pkg.name)}">
-          Brand-Briefing anfragen
+          Briefing anfragen
         </button>
       </article>`
     ).join('');
@@ -170,7 +170,7 @@ export function initUgcHub({ openModal, closeAllOverlays, onUgcSubmitted }) {
     if (onUgcSubmitted) onUgcSubmitted(entry);
     ugcBriefForm.reset();
     closeAllOverlays();
-    showToast(`Brand-Briefing ${refId} gesendet! Jeremy antwortet binnen 24h.`);
+    showToast(`Briefing ${refId} gesendet — Jeremy antwortet binnen 24h.`);
   });
 
   renderFilters();

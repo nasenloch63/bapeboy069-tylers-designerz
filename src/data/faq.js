@@ -1,27 +1,27 @@
 export const FAQ_ITEMS = [
   {
-    question: 'Wer ist Jeremy Tyler Wolfram aka BapeBoy069?',
+    question: 'Wer steckt hinter Tylers Designers & @BapeBoy069?',
     answer:
-      'Jeremy Tyler Wolfram — bekannt unter dem Handle @BapeBoy069 auf Instagram und TikTok — ist ein spezialisierter Streetwear-UGC-Creator, Vintage-BAPE-Kurator und Gründer von Tylers Designerz. Er verbindet authentische 9:16 Kurzvideo-Produktion für Mode- und Sneaker-Marken mit einem kuratierten Archiv für seltene Vintage-BAPE- und Designer-Pieces.',
+      'Jeremy Tyler Wolfram — bekannt als @BapeBoy069 auf Instagram, TikTok und YouTube — verbindet authentischen Streetwear-UGC (9:16 Reels, TikToks & Shorts) mit einem kuratierten Vintage-BAPE- & Designer-Archive sowie individuellem Custom Piece Sourcing.',
   },
   {
-    question: 'Wie funktioniert die Anfrage-Stellung für bestimmte Pieces (Custom Sourcing)?',
+    question: 'Wie funktioniert der Kauf über den Live Vinted Vault (@fendimandy)?',
     answer:
-      'Über das Piece-Sourcing-Formular wählst du Marke, Modell bzw. Colorway, Größe, gewünschten Zustand und deinen Budgetrahmen aus. Nach dem Absenden erhältst du sofort eine eindeutige Ticket-Nummer, kannst die Anfrage per 1-Klick auch direkt per Instagram-DM an @BapeBoy069 senden und bekommst verifizierte Sourcing-Optionen aus internationalen Sammler- und Japan-Archiv-Netzwerken.',
+      'Alle aktuell gelisteten Pieces stammen direkt aus Jeremys offiziellem Vinted-Account (@fendimandy) und werden über den Hybrid-Sync auf tylers-designers.de angezeigt. Mit einem Klick auf „Auf Vinted kaufen“ landest du direkt auf dem jeweiligen Inserat inkl. Vinted-Käuferschutz — oder fragst direkt per Instagram DM an @BapeBoy069 nach Bundle-Deals.',
   },
   {
-    question: 'Wie wird die Echtheit von Vintage BAPE & Bapesta Sneakern geprüft?',
+    question: 'Wie funktioniert das Custom Piece Sourcing?',
     answer:
-      'Jedes einzelne Piece im Tylers Designerz Archive Vault sowie jedes gesourcte Kundenstück durchläuft einen dokumentierten 7-Punkte-Legit-Check: Prüfung von Washtag-Typografie, Sleeve-Tag-Webung, Nahtdichte, Patentleder-Struktur, Shooting-Star-Proportion, Midsole-Prägung sowie Box- und Zubehör-Abgleich.',
+      'Du wählst im Formular Marke (z. B. BAPE, Bapesta, Purple Brand, C.P. Company, Burberry oder Prada), genaues Modell, Größe, Zustand und dein Wunschbudget. Du bekommst sofort eine Ticket-ID und kannst die Zusammenfassung direkt an @BapeBoy069 schicken.',
   },
   {
-    question: 'Wie können Brands & Agenturen UGC-Content mit BapeBoy069 buchen?',
+    question: 'Wie wird die Echtheit von BAPE, Bapesta & Designer-Pieces geprüft?',
     answer:
-      'Marken können direkt über den Bereich „UGC & Brand Collabs“ ein unverbindliches Campaign-Briefing einreichen oder per Direct Message auf Instagram (@BapeBoy069) bzw. TikTok (@BapeBoy069) anfragen. Die Standard-Turnaround-Zeit liegt bei 48 bis 72 Stunden nach Eintreffen der Samples — inklusive optionaler Paid-Ads-Hooks und Usage Rights.',
+      'Jedes Piece durchläuft Jeremys 7-Punkte-Legit-Check: Original-Hangtags, Sleeve-Ape-Webung, Washtag-Typografie, Nahtdichte, Patentleder- & STA-Proportion, Midsole-Prägung sowie Hardware- & Zubehör-Abgleich.',
   },
   {
-    question: 'Versendet der Tylers Designerz Webshop versichert und wie schnell erfolgt der Versand?',
+    question: 'Wie können Brands UGC-Content mit @BapeBoy069 buchen?',
     answer:
-      'Alle Bestellungen aus dem eigenen Archive-Webshop werden innerhalb von 24 bis 48 Stunden doppelt verpackt und voll versichert per DHL Express mit Sendungsverfolgung verschickt. Ab einem Bestellwert von 350 € ist der versicherte Versand innerhalb Deutschlands kostenlos.',
+      'Über das UGC-Briefing auf tylers-designers.de oder per DM auf Instagram, TikTok bzw. YouTube (@BapeBoy069). Standard-Turnaround für 9:16 Clips in 4K liegt bei 48 bis 72 Stunden nach Sample-Eingang.',
   },
 ];

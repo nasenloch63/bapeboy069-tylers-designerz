@@ -1,31 +1,49 @@
 import { INITIAL_PRODUCTS } from '../data/products.js';
+import { SITE_CONFIG } from '../config/site.js';
 
 const KEYS = {
-  PRODUCTS: 'td069_products_v2',
-  CART: 'td069_cart_v2',
-  SOURCING: 'td069_sourcing_v2',
-  UGC: 'td069_ugc_v2',
-  ORDERS: 'td069_orders_v2',
-  THEME: 'td069_theme_v2',
+  VINTED_SNAPSHOT: 'td069_vinted_snapshot_v3',
+  WATCHLIST: 'td069_watchlist_v3',
+  SOURCING: 'td069_sourcing_v3',
+  UGC: 'td069_ugc_v3',
+  THEME: 'td069_theme_v3',
+  GLOW: 'td069_glow_v3',
 };
 
 const SEED_SOURCING = [
   {
     ticketId: 'TD-REQ-2026-0691',
-    createdAt: '2026-11-24T14:20:00Z',
+    createdAt: '2026-11-28T18:10:00Z',
     brand: 'Bapesta Sneaker',
-    model: 'Bapesta FS-001 "Kanye Dropout" / Patent 2006',
+    model: 'Bapesta Low Patent Mint / White',
     category: 'Sneaker',
-    size: 'EU 42.5 / US 9',
+    size: 'EU 43 / US 9.5',
     condition: 'VNDS (9.5/10)',
-    budget: 1450,
-    contact: '@luca.archive',
+    budget: 550,
+    contact: '@luca.069',
     channel: 'Instagram DM',
     referenceUrl: '',
-    notes: 'Idealerweise mit Originalbox und Extra Laces.',
+    notes: 'Gerne inkl. Originalbox & Extra Laces.',
     status: 'In Beschaffung',
   },
 ];
+
+function safeGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSet(key, val) {
+  try {
+    window.localStorage.setItem(key, val);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function safeParse(raw, fallback) {
   try {
@@ -52,41 +70,132 @@ export function formatEur(amount) {
   }).format(Number(amount) || 0);
 }
 
+export function inferCategoryClient(text = '') {
+  const s = String(text).toLowerCase();
+  if (/bapesta|sneaker|shoe|schuh|dunk|jordan|2002r|runner|road sta/.test(s)) return 'Bapesta';
+  if (/hoodie|shark|zip|pullover|sweat|crewneck|fleece/.test(s)) return 'Hoodies';
+  if (/jeans|denim|purple|hose|pants|cargo|jogger/.test(s)) return 'Denim';
+  if (/jacke|jacket|puffer|vest|weste|coat|varsity|goggle/.test(s)) return 'Jackets';
+  if (/shirt|tee|longsleeve|polo|trikot/.test(s)) return 'Tees';
+  if (/tasche|bag|prada|gürtel|belt|ferragamo|schal|scarf|beanie|mütze|cap/.test(s)) return 'Accessories';
+  return 'Archive';
+}
+
+export function normalizeClientVintedItems(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList
+    .filter((item) => item && typeof item === 'object' && !item.is_closed && !item.is_draft)
+    .map((item, idx) => {
+      const rawId = String(item.vintedId || item.id || `item-${idx + 1}`);
+      const title = String(item.title || item.name || 'Archive Piece').trim();
+      const brand = String(item.brand_title || item.brand?.title || item.brand || 'Designer Archive').trim();
+      const size = String(item.size_title || item.size || 'One Size').trim();
+      const condition = String(item.status || item.condition || 'Sehr gut').trim();
+      let priceVal = 0;
+      const pRaw = item.price ?? item.total_item_price;
+      if (typeof pRaw === 'number') priceVal = Math.round(pRaw);
+      else if (pRaw && typeof pRaw === 'object') priceVal = Math.round(Number(String(pRaw.amount ?? pRaw.numeric ?? 0).replace(',', '.')) || 0);
+      else if (pRaw != null) priceVal = Math.round(Number(String(pRaw).replace(/[^\d.,]/g, '').replace(',', '.')) || 0);
+
+      const mainPhoto =
+        item.photo?.full_size_url ||
+        item.photo?.url ||
+        (Array.isArray(item.photos) && (item.photos[0]?.full_size_url || item.photos[0]?.url || item.photos[0])) ||
+        item.image ||
+        '/images/jeremy-bapesta-mint.jpg';
+
+      const rawUrl = item.vintedUrl || item.url || item.path || '';
+      let vintedUrl = SITE_CONFIG.vinted.profileUrl;
+      if (rawUrl.startsWith('http')) vintedUrl = rawUrl;
+      else if (rawUrl.startsWith('/')) vintedUrl = `https://www.vinted.de${rawUrl}`;
+      else if (/^\d+$/.test(rawId)) vintedUrl = `https://www.vinted.de/items/${rawId}`;
+
+      return {
+        id: rawId.startsWith('vinted-') || rawId.startsWith('curated-') || rawId.startsWith('manual-') ? rawId : `vinted-${rawId}`,
+        vintedId: /^\d+$/.test(rawId) ? rawId : null,
+        lot: item.lot || `VINTED // ${String(idx + 1).padStart(2, '0')}`,
+        name: title,
+        brand,
+        category: item.category || inferCategoryClient(`${title} ${brand}`),
+        size,
+        condition,
+        price: priceVal,
+        currency: 'EUR',
+        image: mainPhoto,
+        fallbackImage: item.fallbackImage || mainPhoto,
+        vintedUrl,
+        featured: item.featured ?? idx < 4,
+        source: item.source || 'vinted-live',
+        measurements: item.measurements || `${brand} · Größe ${size} · Vinted ${SITE_CONFIG.vinted.handle}`,
+        legitCheck:
+          item.legitCheck ||
+          'Persönlich von Jeremy Tyler Wolfram (@BapeBoy069) gelistet & über Vinted-Käuferschutz abgesichert.',
+        description:
+          item.description ||
+          `${brand} · Zustand: ${condition}. Direkt auf Jeremys Vinted-Account (${SITE_CONFIG.vinted.handle}) gelistet.`,
+      };
+    });
+}
+
+export function getVintedSnapshot() {
+  const stored = safeParse(safeGet(KEYS.VINTED_SNAPSHOT), null);
+  if (stored && Array.isArray(stored.items) && stored.items.length > 0) {
+    return stored;
+  }
+  return {
+    syncMode: 'curated-fallback',
+    syncedAt: null,
+    items: [...INITIAL_PRODUCTS],
+  };
+}
+
+export function saveVintedSnapshot(snapshot) {
+  safeSet(KEYS.VINTED_SNAPSHOT, JSON.stringify(snapshot));
+}
+
+export function resetVintedSnapshot() {
+  const fresh = {
+    syncMode: 'curated-fallback',
+    syncedAt: null,
+    items: [...INITIAL_PRODUCTS],
+  };
+  saveVintedSnapshot(fresh);
+  return fresh;
+}
+
 export function getProducts() {
-  const stored = safeParse(localStorage.getItem(KEYS.PRODUCTS), null);
-  if (Array.isArray(stored) && stored.length > 0) return stored;
-  localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
-  return [...INITIAL_PRODUCTS];
+  return getVintedSnapshot().items;
 }
 
-export function saveProducts(products) {
-  localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
+export function saveProducts(items, syncMode = 'manual-sync') {
+  const prev = getVintedSnapshot();
+  saveVintedSnapshot({
+    ...prev,
+    syncMode,
+    syncedAt: new Date().toISOString(),
+    items,
+  });
 }
 
-export function resetProducts() {
-  localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(INITIAL_PRODUCTS));
-  return [...INITIAL_PRODUCTS];
+export function getWatchlist() {
+  return safeParse(safeGet(KEYS.WATCHLIST), []);
 }
 
-export function getCart() {
-  return safeParse(localStorage.getItem(KEYS.CART), []);
-}
-
-export function saveCart(cart) {
-  localStorage.setItem(KEYS.CART, JSON.stringify(cart));
+export function saveWatchlist(list) {
+  safeSet(KEYS.WATCHLIST, JSON.stringify(list));
 }
 
 export function getSourcingRequests() {
-  const stored = safeParse(localStorage.getItem(KEYS.SOURCING), null);
+  const stored = safeParse(safeGet(KEYS.SOURCING), null);
   if (Array.isArray(stored)) return stored;
-  localStorage.setItem(KEYS.SOURCING, JSON.stringify(SEED_SOURCING));
+  safeSet(KEYS.SOURCING, JSON.stringify(SEED_SOURCING));
   return [...SEED_SOURCING];
 }
 
 export function addSourcingRequest(req) {
   const list = getSourcingRequests();
   list.unshift(req);
-  localStorage.setItem(KEYS.SOURCING, JSON.stringify(list));
+  safeSet(KEYS.SOURCING, JSON.stringify(list));
   return list;
 }
 
@@ -94,38 +203,36 @@ export function updateSourcingStatus(ticketId, status) {
   const list = getSourcingRequests().map((item) =>
     item.ticketId === ticketId ? { ...item, status } : item
   );
-  localStorage.setItem(KEYS.SOURCING, JSON.stringify(list));
+  safeSet(KEYS.SOURCING, JSON.stringify(list));
   return list;
 }
 
 export function getUgcInquiries() {
-  return safeParse(localStorage.getItem(KEYS.UGC), []);
+  return safeParse(safeGet(KEYS.UGC), []);
 }
 
 export function addUgcInquiry(entry) {
   const list = getUgcInquiries();
   list.unshift(entry);
-  localStorage.setItem(KEYS.UGC, JSON.stringify(list));
-  return list;
-}
-
-export function getOrders() {
-  return safeParse(localStorage.getItem(KEYS.ORDERS), []);
-}
-
-export function addOrder(order) {
-  const list = getOrders();
-  list.unshift(order);
-  localStorage.setItem(KEYS.ORDERS, JSON.stringify(list));
+  safeSet(KEYS.UGC, JSON.stringify(list));
   return list;
 }
 
 export function getSavedTheme() {
-  return localStorage.getItem(KEYS.THEME) || 'dark';
+  const saved = safeGet(KEYS.THEME);
+  return saved === 'light' || saved === 'dark' ? saved : 'dark';
 }
 
 export function saveTheme(theme) {
-  localStorage.setItem(KEYS.THEME, theme);
+  safeSet(KEYS.THEME, theme === 'light' ? 'light' : 'dark');
+}
+
+export function getSavedGlow() {
+  return safeGet(KEYS.GLOW) === 'on';
+}
+
+export function saveGlow(enabled) {
+  safeSet(KEYS.GLOW, enabled ? 'on' : 'off');
 }
 
 let toastTimer = null;

@@ -1,8 +1,5 @@
 /**
- * Single Source of Truth — Domain-Ready Configuration
- * Sobald die finale Custom-Domain steht, genügt das Setzen von VITE_SITE_URL in Vercel
- * (oder das Aktualisieren von fallbackUrl hier), um Canonical, Open Graph und JSON-LD
- * automatisiert auf die neue Domain umzustellen.
+ * Single Source of Truth — tylers-designers.de (Jeremy Tyler Wolfram / @BapeBoy069)
  */
 const envSiteUrl =
   typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SITE_URL
@@ -15,39 +12,45 @@ const runtimeOrigin =
     : '';
 
 export const SITE_CONFIG = {
-  brandName: 'Tylers Designerz',
+  brandName: 'Tylers Designers',
   creatorFullName: 'Jeremy Tyler Wolfram',
   creatorHandle: 'BapeBoy069',
   creatorHandleAt: '@BapeBoy069',
-  tagline: 'Vintage BAPE Archive · UGC Creator · Custom Piece Sourcing',
-  siteUrl: envSiteUrl || runtimeOrigin || 'https://v0-tylers-designerz-website.vercel.app',
+  tagline: 'BAPE Archive · Live Vinted Vault · Streetwear UGC · Custom Sourcing',
+  siteUrl: envSiteUrl || runtimeOrigin || 'https://tylers-designers.de',
+  canonicalUrl: 'https://tylers-designers.de',
   locale: 'de_DE',
   language: 'de',
-  location: 'Deutschland · DACH & Worldwide Shipping',
-  contactEmail: 'booking@tylers-designerz.de',
+  location: '069 / Kassel · DACH & EU',
+  contactEmail: 'booking@tylers-designers.de',
+  vinted: {
+    userId: '287855403',
+    username: 'fendimandy',
+    handle: '@fendimandy',
+    profileUrl: 'https://www.vinted.de/member/287855403-fendimandy',
+    apiEndpoint: '/api/vinted-shop',
+    syncEndpoint: '/api/vinted-sync',
+  },
   socials: {
     instagram: {
       handle: '@BapeBoy069',
       url: 'https://www.instagram.com/bapeboy069/',
       label: 'Instagram @BapeBoy069',
-      cta: 'Auf Instagram folgen',
     },
     tiktok: {
       handle: '@BapeBoy069',
       url: 'https://www.tiktok.com/@bapeboy069',
       label: 'TikTok @BapeBoy069',
-      cta: 'Auf TikTok ansehen',
     },
-  },
-  shipping: {
-    carrier: 'DHL Express Versichert',
-    freeThresholdEur: 350,
-    standardFeeEur: 12,
-    dispatchTime: '24–48h aus dem Archive Vault',
+    youtube: {
+      handle: '@BapeBoy069',
+      url: 'https://www.youtube.com/@BapeBoy069',
+      label: 'YouTube @BapeBoy069',
+    },
   },
   ugc: {
     turnaround: '48–72 Std.',
-    formats: '9:16 4K 60fps · Organic & Paid Ads',
+    formats: '9:16 4K · Reels, TikTok & YouTube Shorts',
     languages: 'DE / EN',
   },
 };

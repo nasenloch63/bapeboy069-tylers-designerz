@@ -21,11 +21,15 @@
 | **07 · SEO, GEO & Domain-Readiness** | ✅ Erledigt | Vollständiger JSON-LD `@graph` (`Person`, `OnlineStore`, `Service`, `ItemList`/`Product`, `FAQPage`), `public/llms.txt`, `public/llms-full.txt`, AI-Crawler-freundliche `public/robots.txt`, `public/sitemap.xml`, `favicon.svg` sowie zentrale Domain-Konfiguration (`src/config/site.js` & `.env.example` mit `VITE_SITE_URL`). |
 | **08 · Visuelle & Funktionale QA (3 Iterationen)** | ✅ Erledigt | Produktions-Build (`npm run build`, 0 Fehler) + Headless-Chrome/Playwright-Tests mit WebGL (Desktop `1440×900` & Mobile `390×844`, Dark & Light Mode, Scroll-Kapitel, Colorway-Switch, Cart-Drawer, Piece-Sourcing-Submit). Dabei entdeckte Layout- & 3D-Details (Fallback-`[hidden]`-Override, 3D-Kamera-Distanz, STA-Flanken-Kontur, Desktop-Hamburger-Ausblendung, Single-Line-Nav, Light-Mode-Instant-Snap, Mobile-Header-Skalierung, H1-Wortumbruch & Scroll-Reveal-Trigger) konsequent behoben und erneut verifiziert (`0` Konsolenfehler, `0` fehlgeschlagene Requests, `0px` horizontaler Overflow). |
 | **09 · GitHub-Push & Vercel-Anbindung** | ✅ Erledigt | Alle Dateien auf `main` nach `https://github.com/nasenloch63/bapeboy069-tylers-designerz` gepusht. Git-Repository erfolgreich mit dem Vercel-Projekt `v0-tylers-designerz-website` verbunden; Auto-Deployment auf `main` angestoßen und Live-Status verifiziert. |
+| **10 · `tylers-designers.de` Overhaul, Tartan-Ape-Monogramm & Hybrid A+C Vinted Vault** | ✅ Erledigt | Komplette Umstellung auf **`https://tylers-designers.de`** und Jeremys echte Stil-DNA (`JeremyUGC` kuratiert & brand-safe gecroppt, 14 echte Fotos + neues OG-Card-Visual). Nahtloses **Burberry-Tartan × Ape-Head & STA Monogramm** (`monogram-tartan-dark/light/glow.svg`), 069 Mint/Obsidian/Glow-Palette, **3D Mint/White Patent & City-Camo-Glow Bapesta** inkl. Glow-in-the-Dark Toggle, **YouTube `@BapeBoy069`** in Header/Hero/UGC-Spotlight/Mobile-Drawer/Footer/JSON-LD, **069 Fit Breakdown** Lookbook, **Purple-Brand Hangtag-Karten**, **0 Eyebrow-Unterüberschriften**, **Reduced-Motion-sicherer Dark/Light-Mode-Fix** (6× Rapid-Toggle + Reload-Persistenz unter `prefers-reduced-motion: reduce` verifiziert) sowie **Hybrid A+C Live Vinted Vault** (`api/vinted-shop.js`, `api/vinted-sync.js`, `api/_vintedStore.js`, Hobby-Cron + 15-Min SWR + 1-Klick-Bookmarklet & JSON-Paste in `#admin`). |
 
 ---
 
 ## Zugangsdaten & Wichtige Pfade
 
-- **Admin-Cockpit Route:** `/#admin` (Passwort wie im Original: `tylers2025` — vor Produktivstart mit echter Auth/Backend absichern)
-- **Domain-Umstellung:** `VITE_SITE_URL` in Vercel setzen + URL-Sync laut `docs/VERCEL_DOMAIN_GUIDE.md`
+- **Live Domain:** `https://tylers-designers.de`
+- **Live Vinted Schrank:** `https://www.vinted.de/member/287855403-fendimandy` (`@fendimandy` / ID `287855403`)
+- **Admin & Hybrid Vinted Sync Route:** `/#admin` (Standard-Passwort: `tylers2025`, optional per Vercel Env `VINTED_SYNC_TOKEN`)
+- **Vercel Env Vars (Option A + KV):** `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `VINTED_SYNC_TOKEN`, `VINTED_API_PROVIDER`, `VINTED_API_KEY` (Details in `docs/VERCEL_DOMAIN_GUIDE.md`)
 - **GEO/AI-Kontextdateien:** `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/sitemap.xml`
+

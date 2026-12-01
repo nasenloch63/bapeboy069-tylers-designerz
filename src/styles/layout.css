@@ -1,8 +1,7 @@
 /* ==========================================================================
-   LAYOUT ARCHITECTURE — Header, Sticky 3D Bapesta Scroll Track, Sections & Footer
+   LAYOUT ARCHITECTURE — Header, Sticky 3D Bapesta Stage, Monogram Sections & Footer
    ========================================================================== */
 
-/* ---------- Persistent Floating Archival Header ---------- */
 .site-header {
   position: fixed;
   top: 0;
@@ -43,64 +42,63 @@
   flex-shrink: 0;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-  min-width: 0;
-}
-
 .brand-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.brand-sub {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  color: var(--accent-brass);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-@media (max-width: 520px) {
-  .brand-emblem {
-    width: 28px;
-    height: 28px;
-  }
-  .brand-mark {
+@media (max-width: 560px) {
+  .header-inner {
     gap: 8px;
   }
-  .brand-title {
-    font-size: 0.61rem;
-    letter-spacing: 0.01em;
+  .brand-emblem {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
   }
-  .brand-sub {
-    font-size: 0.5rem;
-    letter-spacing: 0.08em;
+  .brand-emblem svg {
+    width: 14px;
+    height: 14px;
+  }
+  .brand-mark {
+    gap: 6px;
+  }
+  .brand-title {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
   }
   .header-actions {
-    gap: 5px;
+    gap: 4px;
+    flex-shrink: 0;
   }
   .icon-btn {
     width: 34px;
     height: 34px;
+  }
+  .theme-toggle-btn {
+    padding: 0;
+    width: 34px;
+    height: 34px;
+  }
+  .theme-toggle-label {
+    display: none !important;
   }
 }
 
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .nav-desktop a {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -118,7 +116,7 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: var(--accent-brass);
+  background: var(--accent-mint);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--dur-base) var(--ease-editorial);
@@ -135,16 +133,16 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .header-socials {
   display: none;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1180px) {
   .nav-desktop {
     display: flex;
   }
@@ -159,7 +157,7 @@
   inset: var(--header-h) 0 0 0;
   background: var(--bg-base);
   z-index: 490;
-  padding: 32px var(--gutter) 48px;
+  padding: 28px var(--gutter) 44px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -186,16 +184,16 @@
 
 .mobile-nav-links a {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 700;
-  padding: 16px 0;
+  padding: 15px 0;
   border-bottom: 1px solid var(--line-subtle);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1180px) {
   .hamburger-btn,
   .mobile-nav {
     display: none !important;
@@ -203,32 +201,28 @@
 }
 
 /* ==========================================================================
-   STICKY 3D BAPESTA EXPERIENCE TRACK (Hero + 4 Scroll-Choreographed Chapters)
+   STICKY 3D BAPESTA EXPERIENCE TRACK (Transparent over Monogram Canvas!)
    ========================================================================== */
 .experience-track {
   position: relative;
   width: 100%;
+  z-index: 1;
   background:
-    radial-gradient(circle at 72% 36%, hsla(82, 26%, 32%, 0.14), transparent 48%),
-    radial-gradient(circle at 22% 72%, hsla(41, 52%, 48%, 0.08), transparent 44%),
-    var(--bg-base);
+    radial-gradient(circle at 72% 34%, hsla(172, 64%, 48%, 0.14), transparent 46%),
+    radial-gradient(circle at 18% 72%, hsla(143, 100%, 55%, 0.06), transparent 42%),
+    linear-gradient(180deg, hsla(186, 18%, 4%, 0.56) 0%, hsla(186, 18%, 4%, 0.42) 50%, hsla(186, 18%, 4%, 0.68) 100%);
 }
 
 :root[data-theme="light"] .experience-track {
   background:
-    radial-gradient(circle at 72% 36%, hsla(82, 26%, 44%, 0.11), transparent 48%),
-    radial-gradient(circle at 22% 72%, hsla(41, 52%, 52%, 0.09), transparent 44%),
-    var(--bg-base);
+    radial-gradient(circle at 72% 34%, hsla(174, 60%, 40%, 0.10), transparent 46%),
+    linear-gradient(180deg, hsla(39, 25%, 90%, 0.52) 0%, hsla(39, 25%, 90%, 0.36) 50%, hsla(39, 25%, 90%, 0.65) 100%);
 }
 
-/* Subtle Organic Archival Camo Silhouette Watermark behind 3D Stage */
-.camo-atmosphere {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.055;
-  overflow: hidden;
-  z-index: 0;
+:root[data-glow="on"]:not([data-theme="light"]) .experience-track {
+  background:
+    radial-gradient(circle at 70% 38%, hsla(143, 100%, 58%, 0.15), transparent 46%),
+    linear-gradient(180deg, hsla(156, 30%, 2.5%, 0.45) 0%, hsla(156, 30%, 2.5%, 0.32) 50%, hsla(156, 30%, 2.5%, 0.58) 100%);
 }
 
 .webgl-sticky-layer {
@@ -271,10 +265,9 @@
   box-shadow: var(--shadow-lg);
 }
 
-/* Minimal Scroll Telemetry HUD pinned cleanly below Header (never collides with CTAs/Dock) */
 .stage-telemetry {
   position: absolute;
-  top: calc(var(--header-h) + 18px);
+  top: calc(var(--header-h) + 22px);
   right: var(--gutter);
   z-index: 5;
   display: flex;
@@ -301,7 +294,7 @@
 }
 
 .stage-progress-track {
-  width: 82px;
+  width: 78px;
   height: 2px;
   background: var(--line-medium);
   overflow: hidden;
@@ -311,7 +304,7 @@
 .stage-progress-fill {
   height: 100%;
   width: 100%;
-  background: var(--accent-brass);
+  background: var(--accent-mint);
   transform-origin: left;
   transform: scaleX(0);
 }
@@ -321,7 +314,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-brass);
+  color: var(--accent-mint);
   background: var(--bg-glass);
   backdrop-filter: blur(12px);
   padding: 6px 12px;
@@ -337,7 +330,6 @@
   transform: translateY(0);
 }
 
-/* Flowing Editorial Beats overlaid cleanly opposite the 3D Bapesta */
 .experience-beats {
   position: relative;
   z-index: 3;
@@ -348,34 +340,15 @@
 /* Beat 0: HERO */
 .hero-beat {
   min-height: 100vh;
-  padding-top: calc(var(--header-h) + 26px);
-  padding-bottom: 48px;
+  padding-top: calc(var(--header-h) + 24px);
+  padding-bottom: 44px;
   display: flex;
   align-items: center;
 }
 
 .hero-editorial {
-  max-width: 560px;
+  max-width: 590px;
   pointer-events: auto;
-}
-
-.hero-kicker-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.hero-archive-stamp {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  color: var(--ink-secondary);
-  padding: 4px 10px;
-  border: 1px solid var(--line-medium);
-  border-radius: var(--radius-xs);
-  background: var(--bg-glass);
 }
 
 .hero-editorial .display-h1 {
@@ -390,7 +363,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .hero-scroll-cue {
@@ -399,7 +372,7 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-secondary);
@@ -407,15 +380,15 @@
 }
 
 .hero-scroll-cue:hover {
-  color: var(--accent-brass);
+  color: var(--accent-mint);
 }
 
 /* Scroll Chapters 01–03 */
 .chapter-beat {
-  min-height: 86vh;
+  min-height: 82vh;
   display: flex;
   align-items: center;
-  padding-block: 48px;
+  padding-block: 40px;
 }
 
 .chapter-beat--right .container {
@@ -424,8 +397,8 @@
 }
 
 .chapter-card {
-  max-width: 440px;
-  padding: 32px;
+  max-width: 430px;
+  padding: 30px;
   border-radius: var(--radius-lg);
   background: var(--bg-glass);
   backdrop-filter: blur(18px);
@@ -435,33 +408,20 @@
   pointer-events: auto;
 }
 
-.chapter-index {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-brass);
-  margin-bottom: 12px;
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line-subtle);
-  padding-bottom: 10px;
-}
-
 .chapter-card h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.48rem, 2.4vw, 2.05rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .chapter-card p {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--ink-secondary);
-  line-height: 1.65;
-  margin-bottom: 18px;
+  line-height: 1.62;
+  margin-bottom: 16px;
 }
 
 .chapter-specs {
@@ -474,7 +434,7 @@
 
 .chapter-specs li {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--ink-primary);
   display: flex;
   justify-content: space-between;
@@ -485,14 +445,14 @@
   color: var(--ink-muted);
 }
 
-/* Beat 4: Interactive 360° Vault Lab (Colorway Switcher & Direct Piece Request) */
+/* Beat 4: Interactive 360° Vault Lab */
 .vault-lab-beat {
-  min-height: 98vh;
+  min-height: 94vh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: 52px;
-  padding-top: 40vh;
+  padding-bottom: 48px;
+  padding-top: 38vh;
 }
 
 .vault-lab-dock {
@@ -502,27 +462,26 @@
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--line-medium);
   border-radius: var(--radius-lg);
-  padding: 24px 28px;
+  padding: 22px 26px;
   box-shadow: var(--shadow-lg);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 18px;
 }
 
 @media (min-width: 960px) {
   .vault-lab-dock {
-    grid-template-columns: 1.15fr 1.25fr auto;
+    grid-template-columns: 1.05fr 1.35fr auto;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
   }
 }
 
-/* Mobile Adjustments for 3D Stage so Shoe sits cleanly above Cards */
 @media (max-width: 959px) {
   .hero-beat {
     align-items: flex-end;
-    padding-top: 39vh;
-    padding-bottom: 42px;
+    padding-top: 38vh;
+    padding-bottom: 36px;
   }
   .hero-editorial {
     width: 100%;
@@ -536,7 +495,7 @@
   }
   .chapter-beat {
     align-items: flex-end;
-    padding-top: 38vh;
+    padding-top: 36vh;
   }
   .chapter-beat--right .container {
     justify-content: flex-start;
@@ -556,18 +515,19 @@
 }
 
 /* ==========================================================================
-   STANDARD CONTENT SECTIONS
+   CONTENT SECTIONS (Translucent over Repeating Tartan × Ape/STA Monogram!)
    ========================================================================== */
 .content-section {
   position: relative;
   z-index: 4;
-  padding-block: clamp(72px, 9vw, 136px);
-  background: var(--bg-base);
+  padding-block: clamp(68px, 8.5vw, 128px);
+  scroll-margin-top: calc(var(--header-h) + 14px);
+  background: var(--bg-section);
   border-top: 1px solid var(--line-subtle);
 }
 
 .content-section--elevated {
-  background: var(--bg-elevated);
+  background: var(--bg-section-elevated);
 }
 
 .section-head {
@@ -575,14 +535,14 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 24px;
-  margin-bottom: clamp(36px, 5vw, 60px);
+  gap: 20px;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
 }
 
 .section-head-copy {
   max-width: 680px;
   display: grid;
-  gap: 14px;
+  gap: 10px;
 }
 
 /* Archival Marquee Strip */
@@ -592,15 +552,16 @@
   overflow: hidden;
   border-top: 1px solid var(--line-subtle);
   border-bottom: 1px solid var(--line-subtle);
-  background: var(--bg-elevated);
-  padding-block: 16px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  padding-block: 14px;
 }
 
 .marquee-track {
   display: flex;
   gap: 44px;
   width: max-content;
-  animation: marqueeScroll 36s linear infinite;
+  animation: marqueeScroll 34s linear infinite;
 }
 
 .marquee-track:hover {
@@ -609,7 +570,7 @@
 
 .marquee-item {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-secondary);
@@ -620,17 +581,13 @@
 }
 
 .marquee-item strong {
-  color: var(--accent-brass);
+  color: var(--accent-mint);
   font-weight: 600;
 }
 
 @keyframes marqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -643,33 +600,34 @@
 .site-footer {
   position: relative;
   z-index: 4;
-  background: var(--bg-elevated);
+  background: var(--bg-section-elevated);
+  backdrop-filter: blur(10px);
   border-top: 1px solid var(--line-subtle);
-  padding-top: 72px;
-  padding-bottom: 40px;
+  padding-top: 64px;
+  padding-bottom: 36px;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
-  padding-bottom: 48px;
+  gap: 36px;
+  padding-bottom: 44px;
   border-bottom: 1px solid var(--line-subtle);
 }
 
 @media (min-width: 860px) {
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+    grid-template-columns: 1.4fr 0.9fr 0.9fr 1.25fr;
   }
 }
 
 .footer-col h3 {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent-brass);
-  margin-bottom: 16px;
+  color: var(--accent-mint);
+  margin-bottom: 14px;
 }
 
 .footer-links {
@@ -689,7 +647,7 @@
 }
 
 .footer-bottom {
-  padding-top: 28px;
+  padding-top: 24px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -700,9 +658,9 @@
 }
 
 .footer-disclaimer {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
   max-width: 78ch;
   line-height: 1.55;
-  margin-top: 18px;
+  margin-top: 16px;
 }

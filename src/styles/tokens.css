@@ -1,44 +1,58 @@
 /* ==========================================================================
-   DESIGN TOKENS — Harajuku Vintage Archive Editorial System (Stand 2027)
-   HSL-kuratiert · Warm Olive Obsidian Dark (Default) & Archival Print Light
+   DESIGN TOKENS — 069 Night Obsidian × Signature Mint × Glow-in-the-Dark
+   Tylers Designers · Jeremy Tyler Wolfram (@BapeBoy069) · Stand 2027
    ========================================================================== */
 
-:root {
-  /* Core Surfaces — Warm Obsidian with subtle olive archival undertone */
-  --bg-base: hsl(90, 10%, 4%);
-  --bg-elevated: hsl(90, 11%, 7.5%);
-  --bg-surface: hsl(92, 11%, 10.5%);
-  --bg-surface-hover: hsl(92, 11%, 13.5%);
-  --bg-glass: hsla(90, 10%, 5%, 0.78);
-  --bg-overlay: hsla(90, 12%, 3%, 0.86);
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces — 069 Night Obsidian (Zero Purple on Dark) */
+  --bg-base: hsl(186, 16%, 4.2%);
+  --bg-elevated: hsl(186, 14%, 6.8%);
+  --bg-surface: hsl(185, 13%, 9.8%);
+  --bg-surface-hover: hsl(185, 14%, 13.5%);
+  --bg-glass: hsla(186, 18%, 5%, 0.80);
+  --bg-section: hsla(186, 16%, 4.2%, 0.72);
+  --bg-section-elevated: hsla(186, 14%, 6.5%, 0.78);
+  --bg-overlay: hsla(186, 20%, 2.5%, 0.88);
 
   /* Ink Hierarchy */
-  --ink-primary: hsl(42, 32%, 93%);
-  --ink-secondary: hsl(44, 11%, 66%);
-  --ink-muted: hsl(45, 7%, 46%);
-  --ink-inverse: hsl(90, 14%, 6%);
+  --ink-primary: hsl(172, 16%, 94%);
+  --ink-secondary: hsl(178, 9%, 68%);
+  --ink-muted: hsl(180, 6%, 48%);
+  --ink-inverse: hsl(186, 20%, 5%);
 
-  /* Heritage Vintage BAPE Palette (Zero Neon · Zero Purple) */
-  --accent-brass: hsl(41, 52%, 57%);
-  --accent-brass-hover: hsl(41, 58%, 65%);
-  --accent-brass-soft: hsla(41, 52%, 57%, 0.14);
+  /* Jeremy's Real Signature Palette: Mint/Teal + City-Camo Phosphor Glow + Chrome */
+  --accent-mint: hsl(172, 64%, 56%);
+  --accent-mint-hover: hsl(172, 72%, 65%);
+  --accent-mint-soft: hsla(172, 64%, 56%, 0.14);
 
-  --accent-camo: hsl(82, 26%, 39%);
-  --accent-camo-bright: hsl(82, 30%, 50%);
-  --accent-camo-soft: hsla(82, 26%, 39%, 0.18);
+  --accent-glow: hsl(143, 100%, 65%);
+  --accent-glow-soft: hsla(143, 100%, 65%, 0.14);
 
-  --accent-crimson: hsl(7, 64%, 49%);
-  --accent-crimson-soft: hsla(7, 64%, 49%, 0.14);
+  --accent-crimson: hsl(356, 66%, 54%);
+  --accent-crimson-soft: hsla(356, 66%, 54%, 0.15);
+
+  /* Legacy alias kept clean for any utility references */
+  --accent-brass: var(--accent-mint);
+  --accent-brass-hover: var(--accent-mint-hover);
+  --accent-camo-bright: var(--accent-glow);
+  --accent-camo-soft: var(--accent-mint-soft);
+
+  /* Seamless Tartan Karo × Ape & STA Monogram Canvas */
+  --monogram-bg: url('/images/monogram-tartan-dark.svg');
+  --monogram-opacity: 0.92;
 
   /* Structural Hairlines */
-  --line-subtle: hsla(42, 32%, 93%, 0.085);
-  --line-medium: hsla(42, 32%, 93%, 0.16);
-  --line-strong: hsla(42, 32%, 93%, 0.28);
+  --line-subtle: hsla(172, 22%, 92%, 0.085);
+  --line-medium: hsla(172, 22%, 92%, 0.16);
+  --line-strong: hsla(172, 22%, 92%, 0.28);
 
   /* Shadows */
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 14px 42px rgba(0, 0, 0, 0.56);
+  --shadow-lg: 0 28px 84px rgba(0, 0, 0, 0.72);
 
   /* Typography */
   --font-display: 'Syne', sans-serif;
@@ -47,53 +61,84 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Layout Rhythm */
-  --header-h: 76px;
+  --header-h: 74px;
   --container-max: 1360px;
-  --gutter: clamp(20px, 4vw, 56px);
+  --gutter: clamp(18px, 4vw, 56px);
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
 
   /* Motion Curves */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 180ms;
-  --dur-base: 320ms;
-  --dur-slow: 640ms;
+  --dur-fast: 160ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
 }
 
-/* Archival Print Light Edition */
+/* City-Camo Glow-in-the-Dark Mode (Lights Out — inspired by IMG_7426) */
+:root[data-glow="on"]:not([data-theme="light"]) {
+  --bg-base: hsl(156, 28%, 2.6%);
+  --bg-elevated: hsl(156, 22%, 4.8%);
+  --bg-surface: hsl(156, 18%, 7.4%);
+  --bg-surface-hover: hsl(156, 18%, 10.5%);
+  --bg-glass: hsla(156, 28%, 3.2%, 0.80);
+  --bg-section: hsla(156, 28%, 2.6%, 0.72);
+  --bg-section-elevated: hsla(156, 22%, 4.2%, 0.78);
+
+  --accent-mint: hsl(143, 100%, 65%);
+  --accent-mint-hover: hsl(143, 100%, 73%);
+  --accent-mint-soft: hsla(143, 100%, 65%, 0.16);
+  --monogram-bg: url('/images/monogram-tartan-glow.svg');
+  --monogram-opacity: 1;
+}
+
+/* Archival Tartan Canvas Light Edition */
 :root[data-theme="light"] {
-  --bg-base: hsl(42, 28%, 94%);
-  --bg-elevated: hsl(42, 32%, 97%);
-  --bg-surface: hsl(0, 0%, 100%);
-  --bg-surface-hover: hsl(42, 24%, 91%);
-  --bg-glass: hsla(42, 30%, 96%, 0.92);
-  --bg-overlay: hsla(90, 12%, 8%, 0.65);
+  color-scheme: light;
 
-  --ink-primary: hsl(92, 16%, 8%);
-  --ink-secondary: hsl(88, 8%, 30%);
-  --ink-muted: hsl(85, 6%, 45%);
-  --ink-inverse: hsl(42, 32%, 96%);
+  --bg-base: hsl(39, 25%, 90%);
+  --bg-elevated: hsl(39, 28%, 94%);
+  --bg-surface: hsl(40, 26%, 98%);
+  --bg-surface-hover: hsl(39, 22%, 91%);
+  --bg-glass: hsla(39, 28%, 94%, 0.86);
+  --bg-section: hsla(39, 25%, 90%, 0.78);
+  --bg-section-elevated: hsla(39, 28%, 94%, 0.84);
+  --bg-overlay: hsla(185, 20%, 6%, 0.62);
 
-  --accent-brass: hsl(39, 57%, 39%);
-  --accent-brass-hover: hsl(39, 62%, 31%);
-  --accent-brass-soft: hsla(39, 57%, 39%, 0.12);
+  --ink-primary: hsl(186, 20%, 8%);
+  --ink-secondary: hsl(184, 10%, 28%);
+  --ink-muted: hsl(182, 7%, 45%);
+  --ink-inverse: hsl(40, 28%, 97%);
 
-  --accent-camo: hsl(82, 29%, 31%);
-  --accent-camo-bright: hsl(82, 32%, 38%);
-  --accent-camo-soft: hsla(82, 29%, 31%, 0.13);
+  --accent-mint: hsl(174, 72%, 28%);
+  --accent-mint-hover: hsl(174, 76%, 22%);
+  --accent-mint-soft: hsla(174, 72%, 28%, 0.12);
 
-  --accent-crimson: hsl(7, 68%, 42%);
-  --accent-crimson-soft: hsla(7, 68%, 42%, 0.11);
+  --accent-glow: hsl(152, 68%, 30%);
+  --accent-glow-soft: hsla(152, 68%, 30%, 0.12);
 
-  --line-subtle: hsla(92, 15%, 9%, 0.09);
-  --line-medium: hsla(92, 15%, 9%, 0.16);
-  --line-strong: hsla(92, 15%, 9%, 0.28);
+  --accent-crimson: hsl(356, 68%, 42%);
+  --accent-crimson-soft: hsla(356, 68%, 42%, 0.11);
 
-  --shadow-sm: 0 4px 16px rgba(18, 22, 14, 0.06);
-  --shadow-md: 0 14px 36px rgba(18, 22, 14, 0.10);
-  --shadow-lg: 0 28px 70px rgba(18, 22, 14, 0.14);
+  --monogram-bg: url('/images/monogram-tartan-light.svg');
+  --monogram-opacity: 0.94;
+
+  --line-subtle: hsla(186, 20%, 10%, 0.10);
+  --line-medium: hsla(186, 20%, 10%, 0.18);
+  --line-strong: hsla(186, 20%, 10%, 0.30);
+
+  --shadow-sm: 0 4px 16px rgba(14, 20, 20, 0.07);
+  --shadow-md: 0 14px 36px rgba(14, 20, 20, 0.11);
+  --shadow-lg: 0 28px 70px rgba(14, 20, 20, 0.15);
+}
+
+/* Instant zero-lag theme snap regardless of prefers-reduced-motion */
+:root.is-theme-switching *,
+:root.is-theme-switching *::before,
+:root.is-theme-switching *::after {
+  transition: none !important;
+  animation-duration: 0.001ms !important;
 }

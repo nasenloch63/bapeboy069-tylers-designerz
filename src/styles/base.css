@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BASE LAYER — Reset, Tactile Film Texture, Typography Scale & Accessibility
+   BASE LAYER — Tartan × Ape/STA Monogram Canvas, Typography & Accessibility
    ========================================================================== */
 
 *,
@@ -35,19 +35,29 @@ body {
   display: none !important;
 }
 
-/* Tactile Analog 35mm Archival Film Grain (Subtle, pointer-events: none) */
+/* Layer 0: Seamless Repeating Burberry-Tartan × Ape-Head & STA Monogram Canvas */
 body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-base);
+  background-image: var(--monogram-bg);
+  background-repeat: repeat;
+  background-size: 240px 240px;
+  opacity: var(--monogram-opacity);
+}
+
+/* Layer Top: Tactile 35mm Film Grain */
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 999;
   pointer-events: none;
-  opacity: 0.032;
+  opacity: 0.026;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-[data-theme="light"] body::before {
-  opacity: 0.025;
 }
 
 img,
@@ -77,32 +87,28 @@ a {
   text-decoration: none;
 }
 
-/* Accessible Focus Rings */
 :focus-visible {
-  outline: 2px solid var(--accent-brass);
+  outline: 2px solid var(--accent-mint);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
 
-/* Skip Link for Keyboard Accessibility */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 20px;
   z-index: 2000;
   padding: 12px 20px;
-  background: var(--accent-brass);
+  background: var(--accent-mint);
   color: var(--ink-inverse);
   font-weight: 700;
   border-radius: var(--radius-sm);
-  transition: top var(--dur-fast) ease;
 }
 
 .skip-link:focus {
   top: 20px;
 }
 
-/* Container Utility */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -110,50 +116,30 @@ a {
   padding-inline: var(--gutter);
 }
 
-/* Editorial Typography Helpers */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-brass);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background: var(--accent-brass);
-  display: inline-block;
-}
-
+/* 2027 Luxury Editorial Display Scale — Clean, Bold, Zero Eyebrow Clutter */
 .display-h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4.0vw, 3.7rem);
+  font-size: clamp(2.1rem, 4.5vw, 4.15rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.036em;
+  line-height: 0.99;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 .display-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-size: clamp(2rem, 4.2vw, 3.55rem);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.036em;
   text-wrap: balance;
 }
 
 .display-h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-size: clamp(1.22rem, 1.9vw, 1.6rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.025em;
 }
 
@@ -162,14 +148,14 @@ a {
   font-style: italic;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: var(--accent-brass);
+  color: var(--accent-mint);
 }
 
 .lead-copy {
-  font-size: clamp(1rem, 1.35vw, 1.14rem);
-  line-height: 1.68;
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
   color: var(--ink-secondary);
-  max-width: 58ch;
+  max-width: 54ch;
 }
 
 .mono-tag {
@@ -179,11 +165,32 @@ a {
   text-transform: uppercase;
 }
 
+/* Deterministic CSS-driven Theme Toggle Icons (Never desyncs from data-theme!) */
+.theme-icon--moon,
+.theme-label--dark {
+  display: none;
+}
+
+.theme-icon--sun,
+.theme-label--light {
+  display: inline-flex;
+}
+
+:root[data-theme="light"] .theme-icon--sun,
+:root[data-theme="light"] .theme-label--light {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-icon--moon,
+:root[data-theme="light"] .theme-label--dark {
+  display: inline-flex;
+}
+
 /* Scroll Reveal Choreography */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 720ms var(--ease-editorial), transform 720ms var(--ease-editorial);
+  transform: translateY(22px);
+  transition: opacity 640ms var(--ease-editorial), transform 640ms var(--ease-editorial);
 }
 
 [data-reveal].is-visible {
@@ -199,6 +206,13 @@ a {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .modal-shell,
+  .modal-card,
+  .backdrop,
+  .cart-drawer,
+  .mobile-nav {
+    transition: none !important;
   }
 }
 

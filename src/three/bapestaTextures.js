@@ -211,6 +211,92 @@ export function createCityCamoGlowTextures() {
 }
 
 /**
+ * Generates the authentic Heritage Check woven twill fabric texture
+ * (loaded from /images/heritage-check-tile.jpg with instant procedural fallback + diagonal twill bumpMap)
+ */
+export function createHeritageCheckTextures(onLoad) {
+  // 1. Crisp diagonal wool-cashmere twill weave bump map
+  const bSize = 256;
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = bSize;
+  bumpCanvas.height = bSize;
+  const bCtx = bumpCanvas.getContext('2d');
+  bCtx.fillStyle = '#808080';
+  bCtx.fillRect(0, 0, bSize, bSize);
+  const rand = mulberry32(692026);
+  // Diagonal 45° twill ribs
+  for (let i = -bSize; i < bSize * 2; i += 4) {
+    bCtx.strokeStyle = i % 8 === 0 ? 'rgba(235,235,235,0.52)' : 'rgba(30,30,30,0.48)';
+    bCtx.lineWidth = 1.6;
+    bCtx.beginPath();
+    bCtx.moveTo(i, 0);
+    bCtx.lineTo(i + bSize, bSize);
+    bCtx.stroke();
+  }
+  // Subtle yarn fiber micro-speckle
+  for (let i = 0; i < 3000; i++) {
+    bCtx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.14)';
+    bCtx.fillRect(rand() * bSize, rand() * bSize, 1.5, 1.5);
+  }
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(9, 7);
+  bumpMap.anisotropy = 8;
+
+  // 2. Instant procedural Camel/Khaki/Black/White/Deep-Red check canvas (replaced via drawImage once JPG loads)
+  const fSize = 1024;
+  const fallbackCanvas = document.createElement('canvas');
+  fallbackCanvas.width = fSize;
+  fallbackCanvas.height = fSize;
+  const fCtx = fallbackCanvas.getContext('2d');
+  fCtx.fillStyle = '#bd8e56';
+  fCtx.fillRect(0, 0, fSize, fSize);
+  // Khaki alternate squares
+  fCtx.fillStyle = '#827756';
+  fCtx.fillRect(fSize * 0.5, 0, fSize * 0.5, fSize * 0.5);
+  fCtx.fillRect(0, fSize * 0.5, fSize * 0.5, fSize * 0.5);
+  // Black & crisp white check bands
+  const drawBands = (isHoriz) => {
+    const drawBar = (pos, thick, col) => {
+      fCtx.fillStyle = col;
+      if (isHoriz) fCtx.fillRect(0, pos, fSize, thick);
+      else fCtx.fillRect(pos, 0, thick, fSize);
+    };
+    drawBar(fSize * 0.42, 48, '#151311');
+    drawBar(fSize * 0.47, 72, '#f4efe4');
+    drawBar(fSize * 0.54, 48, '#151311');
+    drawBar(fSize * 0.495, 16, '#9e1f2a');
+    drawBar(0, 28, '#f4efe4');
+    drawBar(6, 12, '#9e1f2a');
+  };
+  drawBands(false);
+  drawBands(true);
+
+  const map = new THREE.CanvasTexture(fallbackCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.RepeatWrapping;
+  // Quarter panel UVs span ~0.52 x 0.39 -> repeat 2.2 x 2.2 shows crisp check cells, knots & monkeys!
+  map.repeat.set(2.2, 2.2);
+  map.offset.set(0.08, 0.12);
+  map.anisotropy = 8;
+
+  // 3. Draw actual high-res seamless woven Heritage Check tile directly onto CanvasTexture
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    fCtx.clearRect(0, 0, fSize, fSize);
+    fCtx.drawImage(img, 0, 0, fSize, fSize);
+    map.needsUpdate = true;
+    if (onLoad) onLoad();
+  };
+  img.src = '/images/heritage-check-tile.jpg';
+
+  return { map, bumpMap };
+}
+
+/**
  * Generates perforated vintage leather texture for the Bapesta toebox vamp
  */
 export function createPerforatedLeatherTextures(baseHex = '#ede8dc') {

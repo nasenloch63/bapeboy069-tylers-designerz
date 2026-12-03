@@ -4,12 +4,38 @@ import {
   createDubraeTexture,
   createFirstCamoTexture,
   createHeelTabTexture,
+  createHeritageCheckTextures,
   createMidsoleEmbossTexture,
   createPerforatedLeatherTextures,
   createTongueLabelTexture,
 } from './bapestaTextures.js';
 
 export const BAPESTA_COLORWAYS = {
+  heritageCheck: {
+    id: 'heritageCheck',
+    name: '069 Heritage Check',
+    era: 'CRAFT EDITION · CAMEL & DEEP RED',
+    subtitle: 'Woven Check Twill · Deep Red Patent STA · Black & Cream Leather',
+    swatch: ['#c4935b', '#9e1f2a', '#161412'],
+    camoMode: 'heritageCheck',
+    overlayColor: '#161412',
+    quarterColor: '#ffffff',
+    vampColor: '#f5f0e6',
+    staColor: '#a31c28',
+    eyestayColor: '#c4935b',
+    midsoleColor: '#f3ede2',
+    outsoleColor: '#141210',
+    laceColor: '#f6f1e7',
+    liningColor: '#161412',
+    tongueColor: '#f4eee3',
+    heelTabColor: '#9e1f2a',
+    heelTabInk: '#f5f0e6',
+    metalColor: '#d2a661',
+    metalEtch: '#1c1510',
+    accentHex: '#a31c28',
+    patentClearcoat: 0.78,
+    patentRoughness: 0.20,
+  },
   mint069: {
     id: 'mint069',
     name: '069 Mint Patent',
@@ -410,7 +436,7 @@ function createConformalSTAGeometry(side = 1) {
  * Builds the complete sculptural 3D Vintage Bapesta Low Sneaker with live colorway switching
  * and exploded-layer animation handles!
  */
-export function createBapestaSneaker(initialColorwayId = 'mint069') {
+export function createBapestaSneaker(initialColorwayId = 'heritageCheck', onTextureReady = null) {
   const root = new THREE.Group();
   root.name = 'BapestaLowFS001';
 
@@ -421,10 +447,11 @@ export function createBapestaSneaker(initialColorwayId = 'mint069') {
   const hardwareGroup = new THREE.Group();
   root.add(soleGroup, upperGroup, staGroup, hardwareGroup);
 
-  // Shared procedural textures
+  // Shared procedural + woven textures
   const camoTexture = createFirstCamoTexture();
   const cityGlowTextures = createCityCamoGlowTextures();
-  const perfBase = createPerforatedLeatherTextures('#f5f8f7');
+  const heritageTextures = createHeritageCheckTextures(onTextureReady);
+  const perfBase = createPerforatedLeatherTextures('#f5f0e6');
   let activeColorwayId = initialColorwayId;
   let glowActive = false;
 
@@ -924,7 +951,7 @@ export function createBapestaSneaker(initialColorwayId = 'mint069') {
   // LIVE COLORWAY SWITCHER API
   // =========================================================================
   function applyGlowState() {
-    const cw = BAPESTA_COLORWAYS[activeColorwayId] || BAPESTA_COLORWAYS.mint069;
+    const cw = BAPESTA_COLORWAYS[activeColorwayId] || BAPESTA_COLORWAYS.heritageCheck;
     const isCityGlow = cw.camoMode === 'cityGlow';
 
     if (isCityGlow) {
@@ -945,7 +972,7 @@ export function createBapestaSneaker(initialColorwayId = 'mint069') {
       mats.quarter.emissiveIntensity = 0;
     }
 
-    mats.sta.emissive.set(isCityGlow ? '#4cff8f' : '#4ed8c5');
+    mats.sta.emissive.set(isCityGlow ? '#4cff8f' : cw.camoMode === 'heritageCheck' ? '#a31c28' : '#4ed8c5');
     mats.sta.emissiveIntensity = glowActive ? (isCityGlow ? 0.55 : 0.35) : 0;
 
     mats.overlay.needsUpdate = true;
@@ -954,25 +981,30 @@ export function createBapestaSneaker(initialColorwayId = 'mint069') {
   }
 
   function setColorway(colorwayId) {
-    const cw = BAPESTA_COLORWAYS[colorwayId] || BAPESTA_COLORWAYS.mint069;
+    const cw = BAPESTA_COLORWAYS[colorwayId] || BAPESTA_COLORWAYS.heritageCheck;
     activeColorwayId = cw.id;
 
-    const mapTex =
+    const isHeritage = cw.camoMode === 'heritageCheck';
+    const overlayMap =
       cw.camoMode === 'cityGlow'
         ? cityGlowTextures.map
         : cw.camoMode === 'firstCamo'
           ? camoTexture
           : null;
+    const quarterMap = isHeritage ? heritageTextures.map : overlayMap;
 
-    mats.overlay.map = mapTex;
+    mats.overlay.map = overlayMap;
+    mats.overlay.bumpMap = null;
     mats.overlay.color.set(cw.overlayColor);
     mats.overlay.clearcoat = cw.patentClearcoat;
     mats.overlay.roughness = cw.patentRoughness;
 
-    mats.quarter.map = mapTex;
+    mats.quarter.map = quarterMap;
+    mats.quarter.bumpMap = isHeritage ? heritageTextures.bumpMap : null;
+    mats.quarter.bumpScale = isHeritage ? 0.016 : 0;
     mats.quarter.color.set(cw.quarterColor);
-    mats.quarter.clearcoat = cw.patentClearcoat;
-    mats.quarter.roughness = cw.patentRoughness + 0.02;
+    mats.quarter.clearcoat = isHeritage ? 0.06 : cw.patentClearcoat;
+    mats.quarter.roughness = isHeritage ? 0.72 : cw.patentRoughness + 0.02;
 
     const newPerf = createPerforatedLeatherTextures(cw.vampColor);
     if (mats.vamp.map) mats.vamp.map.dispose();
@@ -982,7 +1014,13 @@ export function createBapestaSneaker(initialColorwayId = 'mint069') {
     mats.vamp.needsUpdate = true;
 
     mats.eyestay.color.set(cw.eyestayColor);
+    mats.eyestay.clearcoat = isHeritage ? 0.48 : 0.95;
+    mats.eyestay.roughness = isHeritage ? 0.28 : 0.16;
+
     mats.sta.color.set(cw.staColor);
+    mats.sta.clearcoat = 1.0;
+    mats.sta.roughness = isHeritage ? 0.08 : 0.11;
+
     mats.midsole.color.set(cw.midsoleColor);
     mats.outsole.color.set(cw.outsoleColor);
     mats.laces.color.set(cw.laceColor);
@@ -993,7 +1031,7 @@ export function createBapestaSneaker(initialColorwayId = 'mint069') {
     if (mats.midsoleEmboss.map) mats.midsoleEmboss.map.dispose();
     mats.midsoleEmboss.map = createMidsoleEmbossTexture(
       cw.midsoleColor,
-      cw.id === 'camo069' ? '#cbc2ae' : '#c6d1cf'
+      isHeritage ? '#9e1f2a' : cw.id === 'camo069' ? '#cbc2ae' : '#c6d1cf'
     );
     mats.midsoleEmboss.needsUpdate = true;
 
@@ -1004,7 +1042,7 @@ export function createBapestaSneaker(initialColorwayId = 'mint069') {
     if (mats.tongueLabel.map) mats.tongueLabel.map.dispose();
     mats.tongueLabel.map = createTongueLabelTexture(
       cw.tongueColor,
-      cw.id === 'cityGlow' ? '#e8f5ef' : '#141818',
+      cw.id === 'cityGlow' ? '#e8f5ef' : '#141210',
       cw.accentHex
     );
     mats.tongueLabel.needsUpdate = true;

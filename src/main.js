@@ -149,9 +149,9 @@ adminCtrl = initAdmin({
 // 6. Initialize 3D Bapesta Scroll Stage & Colorway Vault Lab
 // =========================================================================
 const CHAPTER_LABELS = [
-  '00 / 04 · 069 MINT VAULT',
-  '01 / 04 · MINT PATENT SILHOUETTE',
-  '02 / 04 · 3D STA BOLT & GLOSS',
+  '00 / 04 · 069 HERITAGE CHECK',
+  '01 / 04 · HERITAGE CHECK CRAFT',
+  '02 / 04 · CITY CAMO GLOW & STA',
   '03 / 04 · 7-PUNKTE LEGIT-CHECK',
   '04 / 04 · 360° COLORWAY LAB',
 ];
@@ -195,6 +195,8 @@ if (swatchesWrap && stageCtrl) {
       stageCtrl.setColorway(btn.dataset.cw);
       if (btn.dataset.cw === 'cityGlow' && document.documentElement.dataset.glow !== 'on') {
         applyGlow(true, { silent: true });
+      } else if (btn.dataset.cw === 'heritageCheck' && document.documentElement.dataset.theme !== 'heritage') {
+        applyTheme('heritage', { silent: true });
       }
     });
   });
@@ -222,23 +224,28 @@ if (swatchesWrap && stageCtrl) {
 }
 
 // =========================================================================
-// 7. BULLETPROOF Dark/Light Mode + City-Camo Glow-in-the-Dark Toggle
+// 7. BULLETPROOF Heritage Check + Dark/Light Mode + City-Camo Glow Toggle
 //    Works 100% deterministically regardless of prefers-reduced-motion!
 // =========================================================================
 const themeToggleBtn = document.getElementById('themeToggleBtn');
+const heritageToggleBtns = document.querySelectorAll('[data-toggle-heritage]');
 const glowToggleBtns = document.querySelectorAll('[data-toggle-glow]');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 
 function applyTheme(theme, { silent = true } = {}) {
-  const normalized = theme === 'light' ? 'light' : 'dark';
+  const normalized = theme === 'light' || theme === 'dark' ? theme : 'heritage';
   const root = document.documentElement;
+  const isLight = normalized === 'light';
+  const isHeritage = normalized === 'heritage';
 
   // Instant zero-lag snap regardless of prefers-reduced-motion
   root.classList.add('is-theme-switching');
   root.setAttribute('data-theme', normalized);
-  root.style.colorScheme = normalized;
-  if (normalized === 'light') {
+  root.style.colorScheme = isLight ? 'light' : 'dark';
+
+  if (isLight || isHeritage) {
     root.setAttribute('data-glow', 'off');
+    saveGlow(false);
     glowToggleBtns.forEach((b) => {
       b.classList.remove('is-active');
       b.setAttribute('aria-pressed', 'false');
@@ -246,34 +253,43 @@ function applyTheme(theme, { silent = true } = {}) {
   }
   saveTheme(normalized);
 
+  heritageToggleBtns.forEach((b) => {
+    b.classList.toggle('is-active', isHeritage);
+    b.setAttribute('aria-pressed', String(isHeritage));
+  });
+
   if (themeToggleBtn) {
-    const isLight = normalized === 'light';
     themeToggleBtn.setAttribute('aria-pressed', String(isLight));
     themeToggleBtn.setAttribute('aria-label', isLight ? 'Zu Dark Mode wechseln' : 'Zu Light Mode wechseln');
   }
 
   if (themeMeta) {
-    themeMeta.content = normalized === 'light' ? '#ede8df' : '#080b0b';
+    themeMeta.content = isLight ? '#ede8df' : isHeritage ? '#13110f' : '#080b0b';
   }
 
   // Force synchronous reflow so all CSS vars & WebGL lighting repaint on this exact frame
   void root.offsetHeight;
   stageCtrl?.setTheme(normalized);
-  if (normalized === 'light') stageCtrl?.setGlow(false);
+  if (isLight || isHeritage) stageCtrl?.setGlow(false);
 
   requestAnimationFrame(() => {
     root.classList.remove('is-theme-switching');
   });
 
   if (!silent) {
-    showToast(normalized === 'light' ? 'Tartan Canvas Light aktiviert' : '069 Obsidian Dark aktiviert');
+    const label = isHeritage
+      ? 'Heritage Check Theme aktiviert'
+      : isLight
+        ? 'Tartan Canvas Light aktiviert'
+        : '069 Obsidian Dark aktiviert';
+    showToast(label);
   }
 }
 
 function applyGlow(enabled, { silent = true } = {}) {
   const next = Boolean(enabled);
   const root = document.documentElement;
-  if (next && root.getAttribute('data-theme') === 'light') {
+  if (next && root.getAttribute('data-theme') !== 'dark') {
     applyTheme('dark', { silent: true });
   }
   root.setAttribute('data-glow', next ? 'on' : 'off');
@@ -284,7 +300,7 @@ function applyGlow(enabled, { silent = true } = {}) {
     b.setAttribute('aria-pressed', String(next));
   });
 
-  if (themeMeta && root.getAttribute('data-theme') !== 'light') {
+  if (themeMeta && root.getAttribute('data-theme') === 'dark') {
     themeMeta.content = next ? '#050807' : '#080b0b';
   }
 
@@ -295,15 +311,30 @@ function applyGlow(enabled, { silent = true } = {}) {
   }
 }
 
-// Initialize deterministically on boot
-applyTheme(getSavedTheme(), { silent: true });
-if (getSavedTheme() === 'dark' && getSavedGlow()) {
+// Initialize deterministically on boot (Default: Heritage Check!)
+const bootTheme = getSavedTheme();
+applyTheme(bootTheme, { silent: true });
+if (bootTheme === 'dark' && getSavedGlow()) {
   applyGlow(true, { silent: true });
 }
 
+heritageToggleBtns.forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isCurrentlyHeritage = document.documentElement.getAttribute('data-theme') === 'heritage';
+    if (isCurrentlyHeritage) {
+      applyTheme('dark', { silent: false });
+      stageCtrl?.setColorway('mint069');
+    } else {
+      applyTheme('heritage', { silent: false });
+      stageCtrl?.setColorway('heritageCheck');
+    }
+  });
+});
+
 themeToggleBtn?.addEventListener('click', (e) => {
   e.preventDefault();
-  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const current = document.documentElement.getAttribute('data-theme');
   const next = current === 'light' ? 'dark' : 'light';
   applyTheme(next, { silent: false });
 });

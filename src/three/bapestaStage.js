@@ -12,28 +12,28 @@ function createStudioEnvironment(renderer) {
   const envScene = new THREE.Scene();
   envScene.background = new THREE.Color('#090c0c');
 
-  // Overhead crisp neutral-cool softbox
+  // Overhead crisp neutral-warm editorial softbox
   const topSoftbox = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 7),
-    new THREE.MeshBasicMaterial({ color: '#f4fbfa', side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: '#fbf8f2', side: THREE.DoubleSide })
   );
   topSoftbox.position.set(0, 7.5, 0.5);
   topSoftbox.rotation.x = Math.PI * 0.5;
   envScene.add(topSoftbox);
 
-  // Left cool architectural silver strip
+  // Left crisp studio silver strip
   const leftStrip = new THREE.Mesh(
     new THREE.PlaneGeometry(3.2, 9),
-    new THREE.MeshBasicMaterial({ color: '#e2f0ee', side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: '#edeae4', side: THREE.DoubleSide })
   );
   leftStrip.position.set(-7.5, 1.5, 4);
   leftStrip.lookAt(0, 0, 0);
   envScene.add(leftStrip);
 
-  // Right signature 069 mint rim strip
+  // Right warm champagne studio strip (eliminates mint reflection bleed on black leather)
   const rightStrip = new THREE.Mesh(
     new THREE.PlaneGeometry(3.5, 8),
-    new THREE.MeshBasicMaterial({ color: '#9cf2e3', side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: '#f3e8d8', side: THREE.DoubleSide })
   );
   rightStrip.position.set(7.5, 2.2, 3.5);
   rightStrip.lookAt(0, 0, 0);
@@ -42,7 +42,7 @@ function createStudioEnvironment(renderer) {
   // Rear chrome rim bar for crisp silhouette separation
   const backRim = new THREE.Mesh(
     new THREE.PlaneGeometry(11, 2.2),
-    new THREE.MeshBasicMaterial({ color: '#d0e8e3', side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: '#ebe6dc', side: THREE.DoubleSide })
   );
   backRim.position.set(0, 3.6, -7.5);
   backRim.lookAt(0, 0, 0);
@@ -186,8 +186,10 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
   coolFill.position.set(-4.0, -1.8, 3.5);
   scene.add(coolFill);
 
-  // Mount sculpted 3D Bapesta inside a pivot rig (Default: Jeremy's real Mint/White pair!)
-  const sneaker = createBapestaSneaker('mint069');
+  // Mount sculpted 3D Bapesta inside a pivot rig (Default: 069 Heritage Check Craft Edition!)
+  const sneaker = createBapestaSneaker('heritageCheck', () => {
+    renderer.render(scene, camera);
+  });
   const rig = new THREE.Group();
   rig.add(sneaker.root);
   scene.add(rig);
@@ -208,8 +210,8 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
 
   // State
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let currentColorway = 'mint069';
-  let currentTheme = 'dark';
+  let currentColorway = 'heritageCheck';
+  let currentTheme = 'heritage';
   let isGlowMode = false;
   let scrollProgress = 0;
   let smoothProgress = 0;
@@ -385,8 +387,11 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
 
   function syncLighting() {
     const isLight = currentTheme === 'light';
+    const isHeritage = currentTheme === 'heritage';
     if (isGlowMode && !isLight) {
+      ambientLight.color.set('#d9fff0');
       ambientLight.intensity = 0.28;
+      keyLight.color.set('#e8fff4');
       keyLight.intensity = 0.85;
       mintRim.color.set('#4cff8f');
       mintRim.intensity = 6.2;
@@ -395,7 +400,9 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
       renderer.toneMappingExposure = 1.05;
       shadowDisc.material.opacity = 0.80;
     } else if (isLight) {
+      ambientLight.color.set('#eef7f6');
       ambientLight.intensity = 1.08;
+      keyLight.color.set('#ffffff');
       keyLight.intensity = 2.35;
       mintRim.color.set('#4ed8c5');
       mintRim.intensity = 3.2;
@@ -403,8 +410,21 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
       coolFill.intensity = 0.95;
       renderer.toneMappingExposure = 1.24;
       shadowDisc.material.opacity = 0.32;
+    } else if (isHeritage) {
+      ambientLight.color.set('#fff5e6');
+      ambientLight.intensity = 0.92;
+      keyLight.color.set('#fff9ef');
+      keyLight.intensity = 2.40;
+      mintRim.color.set('#d6a465');
+      mintRim.intensity = 4.6;
+      coolFill.color.set('#c4505b');
+      coolFill.intensity = 0.52;
+      renderer.toneMappingExposure = 1.22;
+      shadowDisc.material.opacity = 0.72;
     } else {
+      ambientLight.color.set('#eef7f6');
       ambientLight.intensity = 0.72;
+      keyLight.color.set('#f8fcfb');
       keyLight.intensity = 2.25;
       mintRim.color.set('#4ed8c5');
       mintRim.intensity = 4.6;
@@ -444,7 +464,7 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
       renderer.render(scene, camera);
     },
     setTheme(theme) {
-      currentTheme = theme === 'light' ? 'light' : 'dark';
+      currentTheme = theme === 'light' || theme === 'heritage' ? theme : 'dark';
       syncLighting();
     },
     setGlow(enabled) {

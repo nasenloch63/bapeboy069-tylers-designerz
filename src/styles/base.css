@@ -35,7 +35,7 @@ body {
   display: none !important;
 }
 
-/* Layer 0: Seamless Repeating Burberry-Tartan × Ape-Head & STA Monogram Canvas */
+/* Layer 0: Seamless Repeating Heritage Check Fabric / Tartan Monogram Canvas */
 body::before {
   content: '';
   position: fixed;
@@ -45,7 +45,7 @@ body::before {
   background-color: var(--bg-base);
   background-image: var(--monogram-bg);
   background-repeat: repeat;
-  background-size: 240px 240px;
+  background-size: var(--monogram-size, 240px 240px);
   opacity: var(--monogram-opacity);
 }
 
@@ -99,8 +99,8 @@ a {
   left: 20px;
   z-index: 2000;
   padding: 12px 20px;
-  background: var(--accent-mint);
-  color: var(--ink-inverse);
+  background: var(--accent-cta);
+  color: var(--accent-cta-ink);
   font-weight: 700;
   border-radius: var(--radius-sm);
 }
@@ -148,7 +148,7 @@ a {
   font-style: italic;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: var(--accent-mint);
+  color: var(--accent-italic, var(--accent-mint));
 }
 
 .lead-copy {

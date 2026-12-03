@@ -6,7 +6,7 @@ const KEYS = {
   WATCHLIST: 'td069_watchlist_v3',
   SOURCING: 'td069_sourcing_v3',
   UGC: 'td069_ugc_v3',
-  THEME: 'td069_theme_v3',
+  THEME: 'td069_theme_v4',
   GLOW: 'td069_glow_v3',
 };
 
@@ -220,11 +220,12 @@ export function addUgcInquiry(entry) {
 
 export function getSavedTheme() {
   const saved = safeGet(KEYS.THEME);
-  return saved === 'light' || saved === 'dark' ? saved : 'dark';
+  return saved === 'light' || saved === 'dark' || saved === 'heritage' ? saved : 'heritage';
 }
 
 export function saveTheme(theme) {
-  safeSet(KEYS.THEME, theme === 'light' ? 'light' : 'dark');
+  const normalized = theme === 'light' || theme === 'dark' ? theme : 'heritage';
+  safeSet(KEYS.THEME, normalized);
 }
 
 export function getSavedGlow() {

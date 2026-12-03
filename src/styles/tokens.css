@@ -27,6 +27,10 @@
   --accent-mint: hsl(172, 64%, 56%);
   --accent-mint-hover: hsl(172, 72%, 65%);
   --accent-mint-soft: hsla(172, 64%, 56%, 0.14);
+  --accent-cta: var(--accent-mint);
+  --accent-cta-hover: var(--accent-mint-hover);
+  --accent-cta-ink: var(--ink-inverse);
+  --accent-italic: var(--accent-mint);
 
   --accent-glow: hsl(143, 100%, 65%);
   --accent-glow-soft: hsla(143, 100%, 65%, 0.14);
@@ -42,6 +46,7 @@
 
   /* Seamless Tartan Karo × Ape & STA Monogram Canvas */
   --monogram-bg: url('/images/monogram-tartan-dark.svg');
+  --monogram-size: 240px 240px;
   --monogram-opacity: 0.92;
 
   /* Structural Hairlines */
@@ -78,8 +83,54 @@
   --dur-slow: 600ms;
 }
 
+/* ==========================================================================
+   HERITAGE CHECK EDITION — Black, Camel, Khaki, Crisp White & Deep Red Accent
+   Woven Twill Fabric Background with Red Diamond Knots & Hand-Drawn Monkeys
+   ========================================================================== */
+:root[data-theme="heritage"] {
+  color-scheme: dark;
+
+  --bg-base: #13110f;
+  --bg-elevated: #1b1714;
+  --bg-surface: hsla(26, 16%, 9.2%, 0.90);
+  --bg-surface-hover: hsla(28, 17%, 14.2%, 0.94);
+  --bg-glass: hsla(26, 17%, 7.6%, 0.85);
+  --bg-section: hsla(26, 16%, 7.2%, 0.54);
+  --bg-section-elevated: hsla(28, 15%, 9.2%, 0.66);
+  --bg-overlay: hsla(24, 20%, 4%, 0.88);
+
+  --ink-primary: #f7f2e8;
+  --ink-secondary: #d7cab4;
+  --ink-muted: #aa997e;
+  --ink-inverse: #faf6ee;
+
+  /* Camel Gold for crisp editorial accents & hairlines + Deep Heritage Red for CTAs */
+  --accent-mint: #d6a465;
+  --accent-mint-hover: #e5b87c;
+  --accent-mint-soft: rgba(214, 164, 101, 0.16);
+  --accent-cta: #9e1b28;
+  --accent-cta-hover: #b82231;
+  --accent-cta-ink: #faf6ee;
+  --accent-italic: #e04856;
+  --accent-crimson: #9e1b28;
+  --accent-crimson-soft: rgba(158, 27, 40, 0.22);
+
+  /* Authentic Seamless Woven Heritage Check Fabric Tile */
+  --monogram-bg: url('/images/heritage-check-tile.webp');
+  --monogram-size: 320px 320px;
+  --monogram-opacity: 1;
+
+  --line-subtle: rgba(214, 164, 101, 0.18);
+  --line-medium: rgba(214, 164, 101, 0.34);
+  --line-strong: rgba(214, 164, 101, 0.54);
+
+  --shadow-sm: 0 6px 20px rgba(8, 6, 4, 0.48);
+  --shadow-md: 0 16px 46px rgba(8, 6, 4, 0.62);
+  --shadow-lg: 0 30px 88px rgba(8, 6, 4, 0.78);
+}
+
 /* City-Camo Glow-in-the-Dark Mode (Lights Out — inspired by IMG_7426) */
-:root[data-glow="on"]:not([data-theme="light"]) {
+:root[data-glow="on"]:not([data-theme="light"]):not([data-theme="heritage"]) {
   --bg-base: hsl(156, 28%, 2.6%);
   --bg-elevated: hsl(156, 22%, 4.8%);
   --bg-surface: hsl(156, 18%, 7.4%);
@@ -91,7 +142,12 @@
   --accent-mint: hsl(143, 100%, 65%);
   --accent-mint-hover: hsl(143, 100%, 73%);
   --accent-mint-soft: hsla(143, 100%, 65%, 0.16);
+  --accent-cta: hsl(143, 100%, 65%);
+  --accent-cta-hover: hsl(143, 100%, 73%);
+  --accent-cta-ink: hsl(186, 20%, 5%);
+  --accent-italic: hsl(143, 100%, 65%);
   --monogram-bg: url('/images/monogram-tartan-glow.svg');
+  --monogram-size: 240px 240px;
   --monogram-opacity: 1;
 }
 
@@ -116,6 +172,10 @@
   --accent-mint: hsl(174, 72%, 28%);
   --accent-mint-hover: hsl(174, 76%, 22%);
   --accent-mint-soft: hsla(174, 72%, 28%, 0.12);
+  --accent-cta: hsl(174, 72%, 28%);
+  --accent-cta-hover: hsl(174, 76%, 22%);
+  --accent-cta-ink: hsl(40, 28%, 97%);
+  --accent-italic: hsl(174, 72%, 28%);
 
   --accent-glow: hsl(152, 68%, 30%);
   --accent-glow-soft: hsla(152, 68%, 30%, 0.12);
@@ -124,6 +184,7 @@
   --accent-crimson-soft: hsla(356, 68%, 42%, 0.11);
 
   --monogram-bg: url('/images/monogram-tartan-light.svg');
+  --monogram-size: 240px 240px;
   --monogram-opacity: 0.94;
 
   --line-subtle: hsla(186, 20%, 10%, 0.10);

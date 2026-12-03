@@ -64,6 +64,7 @@
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-vhs: 'VT323', 'JetBrains Mono', ui-monospace, monospace;
 
   /* Layout Rhythm */
   --header-h: 74px;
@@ -81,6 +82,49 @@
   --dur-fast: 160ms;
   --dur-base: 300ms;
   --dur-slow: 600ms;
+}
+
+/* ==========================================================================
+   VHS DROP EDITION — Video Background, Liquid Chrome Silver & Crimson REC
+   ========================================================================== */
+:root[data-theme="vhs"] {
+  color-scheme: dark;
+
+  --bg-base: #07080a;
+  --bg-elevated: #0e1014;
+  --bg-surface: rgba(12, 14, 18, 0.84);
+  --bg-surface-hover: rgba(20, 23, 29, 0.90);
+  --bg-glass: rgba(8, 10, 13, 0.78);
+  --bg-section: rgba(7, 8, 11, 0.62);
+  --bg-section-elevated: rgba(10, 12, 16, 0.74);
+  --bg-overlay: rgba(4, 5, 8, 0.88);
+
+  --ink-primary: #f4f6fa;
+  --ink-secondary: #bcc4d0;
+  --ink-muted: #848d9b;
+  --ink-inverse: #090a0d;
+
+  /* Liquid Chrome Silver for sharp crisp mono UI + Crimson REC Red for CTAs & Italics */
+  --accent-mint: #dce2ec;
+  --accent-mint-hover: #ffffff;
+  --accent-mint-soft: rgba(220, 226, 236, 0.14);
+  --accent-cta: #e12d39;
+  --accent-cta-hover: #f03c48;
+  --accent-cta-ink: #ffffff;
+  --accent-italic: #ef4450;
+  --accent-crimson: #e12d39;
+  --accent-crimson-soft: rgba(225, 45, 57, 0.22);
+
+  --monogram-bg: none;
+  --monogram-opacity: 0;
+
+  --line-subtle: rgba(228, 234, 244, 0.12);
+  --line-medium: rgba(228, 234, 244, 0.22);
+  --line-strong: rgba(228, 234, 244, 0.42);
+
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.56);
+  --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.68);
+  --shadow-lg: 0 32px 92px rgba(0, 0, 0, 0.82);
 }
 
 /* ==========================================================================
@@ -130,7 +174,7 @@
 }
 
 /* City-Camo Glow-in-the-Dark Mode (Lights Out — inspired by IMG_7426) */
-:root[data-glow="on"]:not([data-theme="light"]):not([data-theme="heritage"]) {
+:root[data-glow="on"]:not([data-theme="light"]):not([data-theme="heritage"]):not([data-theme="vhs"]) {
   --bg-base: hsl(156, 28%, 2.6%);
   --bg-elevated: hsl(156, 22%, 4.8%);
   --bg-surface: hsl(156, 18%, 7.4%);

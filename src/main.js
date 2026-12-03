@@ -2,6 +2,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
+import './styles/vhs.css';
 
 import Lenis from 'lenis';
 import { SITE_CONFIG } from './config/site.js';
@@ -12,6 +13,8 @@ import { initShop } from './js/shop.js';
 import { initSourcing } from './js/sourcing.js';
 import { initUgcHub } from './js/ugc.js';
 import { initAdmin } from './js/admin.js';
+import { initVhsAudioPlayer } from './js/vhsAudio.js';
+import { initVhsExperience } from './js/vhsExperience.js';
 import {
   escapeHtml,
   getSavedGlow,
@@ -123,6 +126,7 @@ renderFaq();
 initRevealObserver();
 
 let adminCtrl = null;
+let vhsCtrl = null;
 
 const sourcingCtrl = initSourcing({
   onRequestSubmitted: () => adminCtrl?.refresh(),
@@ -139,29 +143,50 @@ initUgcHub({
   onUgcSubmitted: () => adminCtrl?.refresh(),
 });
 
+vhsCtrl = initVhsExperience({
+  onWaitlistUpdated: () => adminCtrl?.refresh(),
+});
+
+initVhsAudioPlayer();
+
 adminCtrl = initAdmin({
   onProductsChanged: () => shopCtrl.refresh(),
   onTriggerAutoSync: () => shopCtrl.triggerLiveSync(),
   getSyncMeta: () => shopCtrl.getSyncMeta(),
+  onDropDateChanged: () => vhsCtrl?.refreshCountdown(),
 });
 
 // =========================================================================
 // 6. Initialize 3D Bapesta Scroll Stage & Colorway Vault Lab
 // =========================================================================
 const CHAPTER_LABELS = [
-  '00 / 04 · 069 HERITAGE CHECK',
-  '01 / 04 · HERITAGE CHECK CRAFT',
+  '00 / 04 · 069 VHS CHROME',
+  '01 / 04 · HERITAGE & CHROME CRAFT',
   '02 / 04 · CITY CAMO GLOW & STA',
   '03 / 04 · 7-PUNKTE LEGIT-CHECK',
   '04 / 04 · 360° COLORWAY LAB',
 ];
 
+let currentChapter = 0;
+let currentColorwayLabel = '069 VHS CHROME';
+
+function syncStageLabel() {
+  const labelEl = document.getElementById('stageChapterLabel');
+  if (!labelEl) return;
+  labelEl.textContent =
+    currentChapter === 0
+      ? `00 / 04 · ${currentColorwayLabel}`
+      : CHAPTER_LABELS[currentChapter] || CHAPTER_LABELS[0];
+}
+
 const stageCtrl = initBapestaStage({
   onChapterChange: (chapterIdx) => {
-    const labelEl = document.getElementById('stageChapterLabel');
-    if (labelEl) labelEl.textContent = CHAPTER_LABELS[chapterIdx] || CHAPTER_LABELS[0];
+    currentChapter = chapterIdx;
+    syncStageLabel();
   },
   onColorwayChange: (cw) => {
+    currentColorwayLabel = cw.name.toUpperCase();
+    syncStageLabel();
     const nameEl = document.getElementById('vaultColorwayName');
     const subEl = document.getElementById('vaultColorwaySub');
     if (nameEl) nameEl.textContent = cw.name;
@@ -197,6 +222,8 @@ if (swatchesWrap && stageCtrl) {
         applyGlow(true, { silent: true });
       } else if (btn.dataset.cw === 'heritageCheck' && document.documentElement.dataset.theme !== 'heritage') {
         applyTheme('heritage', { silent: true });
+      } else if (btn.dataset.cw === 'vhsChrome' && document.documentElement.dataset.theme !== 'vhs') {
+        applyTheme('vhs', { silent: true });
       }
     });
   });
@@ -224,26 +251,29 @@ if (swatchesWrap && stageCtrl) {
 }
 
 // =========================================================================
-// 7. BULLETPROOF Heritage Check + Dark/Light Mode + City-Camo Glow Toggle
+// 7. BULLETPROOF VHS + Heritage Check + Dark/Light + City-Camo Glow Toggle
 //    Works 100% deterministically regardless of prefers-reduced-motion!
 // =========================================================================
-const themeToggleBtn = document.getElementById('themeToggleBtn');
+const themeToggleBtns = document.querySelectorAll('[data-toggle-theme]');
+const vhsToggleBtns = document.querySelectorAll('[data-toggle-vhs]');
 const heritageToggleBtns = document.querySelectorAll('[data-toggle-heritage]');
 const glowToggleBtns = document.querySelectorAll('[data-toggle-glow]');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 
 function applyTheme(theme, { silent = true } = {}) {
-  const normalized = theme === 'light' || theme === 'dark' ? theme : 'heritage';
+  const normalized =
+    theme === 'light' || theme === 'dark' || theme === 'heritage' ? theme : 'vhs';
   const root = document.documentElement;
   const isLight = normalized === 'light';
   const isHeritage = normalized === 'heritage';
+  const isVhs = normalized === 'vhs';
 
   // Instant zero-lag snap regardless of prefers-reduced-motion
   root.classList.add('is-theme-switching');
   root.setAttribute('data-theme', normalized);
   root.style.colorScheme = isLight ? 'light' : 'dark';
 
-  if (isLight || isHeritage) {
+  if (isLight || isHeritage || isVhs) {
     root.setAttribute('data-glow', 'off');
     saveGlow(false);
     glowToggleBtns.forEach((b) => {
@@ -253,35 +283,43 @@ function applyTheme(theme, { silent = true } = {}) {
   }
   saveTheme(normalized);
 
+  vhsToggleBtns.forEach((b) => {
+    b.classList.toggle('is-active', isVhs);
+    b.setAttribute('aria-pressed', String(isVhs));
+  });
+
   heritageToggleBtns.forEach((b) => {
     b.classList.toggle('is-active', isHeritage);
     b.setAttribute('aria-pressed', String(isHeritage));
   });
 
-  if (themeToggleBtn) {
-    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
-    themeToggleBtn.setAttribute('aria-label', isLight ? 'Zu Dark Mode wechseln' : 'Zu Light Mode wechseln');
-  }
+  themeToggleBtns.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(isLight));
+    btn.setAttribute('aria-label', isLight ? 'Zu Dark Mode wechseln' : 'Zu Light Mode wechseln');
+  });
 
   if (themeMeta) {
-    themeMeta.content = isLight ? '#ede8df' : isHeritage ? '#13110f' : '#080b0b';
+    themeMeta.content = isLight ? '#ede8df' : isHeritage ? '#13110f' : isVhs ? '#07080a' : '#080b0b';
   }
 
   // Force synchronous reflow so all CSS vars & WebGL lighting repaint on this exact frame
   void root.offsetHeight;
   stageCtrl?.setTheme(normalized);
-  if (isLight || isHeritage) stageCtrl?.setGlow(false);
+  if (isLight || isHeritage || isVhs) stageCtrl?.setGlow(false);
+  vhsCtrl?.syncVideoState(normalized);
 
   requestAnimationFrame(() => {
     root.classList.remove('is-theme-switching');
   });
 
   if (!silent) {
-    const label = isHeritage
-      ? 'Heritage Check Theme aktiviert'
-      : isLight
-        ? 'Tartan Canvas Light aktiviert'
-        : '069 Obsidian Dark aktiviert';
+    const label = isVhs
+      ? '069 VHS Video Theme aktiviert'
+      : isHeritage
+        ? 'Heritage Check Theme aktiviert'
+        : isLight
+          ? 'Tartan Canvas Light aktiviert'
+          : '069 Obsidian Dark aktiviert';
     showToast(label);
   }
 }
@@ -311,12 +349,29 @@ function applyGlow(enabled, { silent = true } = {}) {
   }
 }
 
-// Initialize deterministically on boot (Default: Heritage Check!)
+// Initialize deterministically on boot (Default: VHS Drop Theme!)
 const bootTheme = getSavedTheme();
 applyTheme(bootTheme, { silent: true });
-if (bootTheme === 'dark' && getSavedGlow()) {
+if (bootTheme === 'heritage') {
+  stageCtrl?.setColorway('heritageCheck');
+} else if (bootTheme === 'dark' && getSavedGlow()) {
   applyGlow(true, { silent: true });
+  stageCtrl?.setColorway('cityGlow');
 }
+
+vhsToggleBtns.forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isCurrentlyVhs = document.documentElement.getAttribute('data-theme') === 'vhs';
+    if (isCurrentlyVhs) {
+      applyTheme('heritage', { silent: false });
+      stageCtrl?.setColorway('heritageCheck');
+    } else {
+      applyTheme('vhs', { silent: false });
+      stageCtrl?.setColorway('vhsChrome');
+    }
+  });
+});
 
 heritageToggleBtns.forEach((btn) => {
   btn.addEventListener('click', (e) => {
@@ -332,11 +387,13 @@ heritageToggleBtns.forEach((btn) => {
   });
 });
 
-themeToggleBtn?.addEventListener('click', (e) => {
-  e.preventDefault();
-  const current = document.documentElement.getAttribute('data-theme');
-  const next = current === 'light' ? 'dark' : 'light';
-  applyTheme(next, { silent: false });
+themeToggleBtns.forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next, { silent: false });
+  });
 });
 
 glowToggleBtns.forEach((btn) => {
@@ -366,6 +423,6 @@ hamburgerBtn?.addEventListener('click', () => {
   hamburgerBtn.setAttribute('aria-expanded', String(Boolean(open)));
 });
 
-mobileNav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', closeMobileNav);
+mobileNav?.querySelectorAll('a, [data-open-portal]').forEach((el) => {
+  el.addEventListener('click', closeMobileNav);
 });

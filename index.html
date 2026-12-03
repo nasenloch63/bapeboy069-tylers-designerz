@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="heritage" data-glow="off">
+<html lang="de" data-theme="vhs" data-glow="off">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,11 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('td069_theme_v4');
-        var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'heritage';
+        var savedTheme = localStorage.getItem('td069_theme_v5');
+        var theme =
+          savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'heritage'
+            ? savedTheme
+            : 'vhs';
         var savedGlow = localStorage.getItem('td069_glow_v3');
         var glow = theme === 'dark' && savedGlow === 'on' ? 'on' : 'off';
         var root = document.documentElement;
@@ -17,7 +20,7 @@
         root.style.colorScheme = theme === 'light' ? 'light' : 'dark';
         root.setAttribute('data-glow', glow);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'heritage');
+        document.documentElement.setAttribute('data-theme', 'vhs');
         document.documentElement.style.colorScheme = 'dark';
         document.documentElement.setAttribute('data-glow', 'off');
       }
@@ -25,12 +28,12 @@
   </script>
 
   <!-- Primary SEO & GEO Metadata -->
-  <title>Tylers Designers — BapeBoy069 | Live Vinted Vault, 3D Bapesta &amp; Streetwear UGC</title>
-  <meta name="description" content="Offizielle Plattform von Jeremy Tyler Wolfram (@BapeBoy069) auf tylers-designers.de: Live Vinted Vault (@fendimandy), interaktive 3D Heritage-Check, Mint &amp; City-Camo-Glow Bapesta Stage, 9:16 Streetwear-UGC (Instagram, TikTok, YouTube) und Custom Piece Sourcing." />
-  <meta name="keywords" content="Tylers Designers, tylers-designers.de, BapeBoy069, Jeremy Tyler Wolfram, Vinted fendimandy, Vintage BAPE, Heritage Check Bapesta, City Camo Glow, Purple Brand, C.P. Company, Burberry, Streetwear UGC Creator Deutschland" />
+  <title>Tylers Designers — BapeBoy069 | VHS Drop Vault, 3D Bapesta &amp; Streetwear UGC</title>
+  <meta name="description" content="Offizielle Plattform von Jeremy Tyler Wolfram (@BapeBoy069) auf tylers-designers.de: VHS Drop Portal, Live Vinted Vault (@fendimandy), 3D Chrome, Heritage-Check, Mint &amp; City-Camo-Glow Bapesta Stage, 9:16 Streetwear-UGC und Custom Piece Sourcing." />
+  <meta name="keywords" content="Tylers Designers, tylers-designers.de, BapeBoy069, Jeremy Tyler Wolfram, Vinted fendimandy, Vintage BAPE, Heritage Check Bapesta, VHS Streetwear, City Camo Glow, Purple Brand, C.P. Company, Burberry, Streetwear UGC Creator Deutschland" />
   <meta name="author" content="Jeremy Tyler Wolfram (@BapeBoy069)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#13110f" />
+  <meta name="theme-color" content="#07080a" />
 
   <!-- Canonical & AI Discovery -->
   <link rel="canonical" href="https://tylers-designers.de/" />
@@ -41,8 +44,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:site_name" content="Tylers Designers · @BapeBoy069" />
-  <meta property="og:title" content="Tylers Designers — @BapeBoy069 | Live Vinted Vault, 3D Bapesta &amp; UGC" />
-  <meta property="og:description" content="Live Vinted Vault (@fendimandy), 3D Mint &amp; City-Camo-Glow Bapesta Showcase, 069 Lookbook, Streetwear-UGC &amp; Custom Piece Sourcing auf tylers-designers.de." />
+  <meta property="og:title" content="Tylers Designers — @BapeBoy069 | VHS Drop Vault, 3D Bapesta &amp; UGC" />
+  <meta property="og:description" content="VHS Drop Portal, Live Vinted Vault (@fendimandy), 3D Chrome &amp; Heritage Check Bapesta, 069 Lookbook, Streetwear-UGC &amp; Custom Piece Sourcing auf tylers-designers.de." />
   <meta property="og:url" content="https://tylers-designers.de/" />
   <meta property="og:image" content="https://tylers-designers.de/images/og-bapeboy069.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -52,13 +55,13 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tylers Designers — @BapeBoy069 | Live Vinted Vault &amp; UGC" />
-  <meta name="twitter:description" content="Live Vinted Vault (@fendimandy), 3D Mint &amp; Glow Bapesta, 9:16 Streetwear-UGC &amp; Custom Piece Sourcing." />
+  <meta name="twitter:description" content="VHS Drop Vault, Live Vinted (@fendimandy), 3D Chrome &amp; Heritage Check Bapesta, 9:16 Streetwear-UGC &amp; Custom Sourcing." />
   <meta name="twitter:image" content="https://tylers-designers.de/images/og-bapeboy069.jpg" />
 
-  <!-- Editorial Typography -->
+  <!-- Editorial + VHS OSD Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=VT323&display=swap" rel="stylesheet" />
 
   <!-- GEO & SEO Knowledge Graph (JSON-LD @graph) -->
   <script type="application/ld+json">
@@ -151,12 +154,143 @@
   <a href="#mainContent" class="skip-link">Direkt zum Inhalt springen</a>
 
   <!-- =====================================================================
-       PERSISTENT HEADER — Clean Brand, 3-Channel Socials, Glow & Theme Fix
+       LAYER 0: FULLSCREEN LOOPING 069 VHS VIDEO BACKGROUND + CRT SCANLINES
+       ===================================================================== -->
+  <div class="vhs-bg-layer" id="vhsBgLayer" aria-hidden="true">
+    <video
+      id="vhsBgVideo"
+      class="vhs-bg-video"
+      src="/video/069-vhs-reel.mp4"
+      poster="/video/069-vhs-poster.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    ></video>
+    <div class="vhs-scanlines"></div>
+  </div>
+
+  <!-- =====================================================================
+       STREETWEAR VHS ENTER / DROP PORTAL GATE (1-Click Enter, Always Re-Openable)
+       ===================================================================== -->
+  <section class="vhs-portal" id="vhsPortal" role="dialog" aria-modal="true" aria-label="Tylers Designers 069 Drop Portal">
+    <div class="vhs-hud-bar">
+      <span class="vhs-rec-badge">
+        <span class="vhs-rec-dot" aria-hidden="true"></span>
+        <span>REC · SP · CH-069</span>
+      </span>
+      <div class="vhs-hud-right">
+        <span data-vhs-clock>DEC 03 2026 · 21:00:00</span>
+        <div class="vhs-portal-themes">
+          <button type="button" class="theme-toggle-btn vhs-toggle-btn is-active" data-toggle-vhs aria-pressed="true">VHS</button>
+          <button type="button" class="theme-toggle-btn heritage-toggle-btn" data-toggle-heritage aria-pressed="false">Check</button>
+          <button type="button" class="theme-toggle-btn glow-toggle-btn" data-toggle-glow aria-pressed="false">Glow</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vhs-portal-center">
+      <!-- 3D Spinning Liquid-Chrome STA Emblem -->
+      <div class="chrome-logo-stage" aria-hidden="true">
+        <div class="chrome-spinner-3d">
+          <svg class="chrome-layer chrome-layer--back" width="104" height="104" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="52" stroke="#3c434f" stroke-width="4"/>
+            <path d="M44 26L52 46L74 47.5L57 61L62.5 82L44 70L25.5 82L31 61L14 47.5L36 46L44 26Z" fill="#444c59"/>
+            <path d="M58 51L88 41L81 56L108 46L70 70L76 58L58 51Z" fill="#70131b"/>
+          </svg>
+          <svg class="chrome-layer chrome-layer--mid2" width="104" height="104" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="52" stroke="#7c8798" stroke-width="3.5"/>
+            <path d="M44 26L52 46L74 47.5L57 61L62.5 82L44 70L25.5 82L31 61L14 47.5L36 46L44 26Z" fill="#8b96a8"/>
+            <path d="M58 51L88 41L81 56L108 46L70 70L76 58L58 51Z" fill="#a81d29"/>
+          </svg>
+          <svg class="chrome-layer chrome-layer--mid1" width="104" height="104" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="52" stroke="#bcc6d4" stroke-width="3"/>
+            <path d="M44 26L52 46L74 47.5L57 61L62.5 82L44 70L25.5 82L31 61L14 47.5L36 46L44 26Z" fill="#c7d0dc"/>
+            <path d="M58 51L88 41L81 56L108 46L70 70L76 58L58 51Z" fill="#c92330"/>
+          </svg>
+          <svg class="chrome-layer chrome-layer--front" width="104" height="104" viewBox="0 0 120 120" fill="none">
+            <defs>
+              <linearGradient id="chromeMetal" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="32%" stop-color="#aeb7c5"/>
+                <stop offset="56%" stop-color="#f7faff"/>
+                <stop offset="82%" stop-color="#6e7888"/>
+                <stop offset="100%" stop-color="#eef3fa"/>
+              </linearGradient>
+              <linearGradient id="chromeCrimson" x1="56" y1="40" x2="108" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff4d5a"/>
+                <stop offset="50%" stop-color="#e12d39"/>
+                <stop offset="100%" stop-color="#8c141f"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="52" stroke="url(#chromeMetal)" stroke-width="2.6"/>
+            <path d="M44 26L52 46L74 47.5L57 61L62.5 82L44 70L25.5 82L31 61L14 47.5L36 46L44 26Z" fill="url(#chromeMetal)"/>
+            <path d="M58 51L88 41L81 56L108 46L70 70L76 58L58 51Z" fill="url(#chromeCrimson)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <div class="vhs-portal-title">TYLERS DESIGNERS</div>
+        <div class="vhs-portal-handle">@BAPEBOY069 · TYLERS-DESIGNERS.DE</div>
+      </div>
+
+      <!-- Live Drop Countdown Timer -->
+      <div class="vhs-countdown-wrap" aria-label="Countdown zum nächsten 069 Vinted Drop">
+        <span class="vhs-countdown-label">NEXT 069 VINTED DROP</span>
+        <div class="vhs-countdown">
+          <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-days>03</span><span class="vhs-cd-unit">Tage</span></div>
+          <span class="vhs-cd-sep" aria-hidden="true">:</span>
+          <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-hours>14</span><span class="vhs-cd-unit">Std</span></div>
+          <span class="vhs-cd-sep" aria-hidden="true">:</span>
+          <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-mins>22</span><span class="vhs-cd-unit">Min</span></div>
+          <span class="vhs-cd-sep" aria-hidden="true">:</span>
+          <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-secs>09</span><span class="vhs-cd-unit">Sek</span></div>
+        </div>
+      </div>
+
+      <button type="button" class="vhs-enter-cta" id="vhsEnterBtn" data-enter-portal="#top">
+        ENTER STORE
+      </button>
+
+      <nav class="vhs-portal-links" aria-label="Direktzugriff Portal">
+        <a href="#shop" data-enter-portal="#shop">Live Vinted Vault</a>
+        <a href="#bapesta-3d" data-enter-portal="#bapesta-3d">3D Bapesta</a>
+        <a href="#lookbook" data-enter-portal="#lookbook">Lookbook</a>
+        <a href="#sourcing" data-enter-portal="#sourcing">Sourcing</a>
+        <a href="#ugc" data-enter-portal="#ugc">UGC Hub</a>
+      </nav>
+
+      <!-- VIP Drop Alert (SMS / E-Mail / IG Handle) -->
+      <form class="vhs-waitlist-form" id="portalWaitlistForm" data-waitlist-form>
+        <label for="portalWaitlistInput" class="sr-only">SMS Nummer, E-Mail oder Instagram für Early Drop Access</label>
+        <input type="text" id="portalWaitlistInput" placeholder="SMS / E-Mail / @IG für Early Drop Access…" required />
+        <button type="submit">VIP Alert</button>
+      </form>
+    </div>
+
+    <div class="vhs-portal-foot">
+      <div class="vhs-portal-socials">
+        <a href="https://www.instagram.com/bapeboy069/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://www.tiktok.com/@bapeboy069" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        <a href="https://www.youtube.com/@BapeBoy069" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://www.vinted.de/member/287855403-fendimandy" target="_blank" rel="noopener noreferrer">Vinted ↗</a>
+      </div>
+      <button type="button" class="vhs-portal-tape-btn" data-music-widget data-music-toggle aria-pressed="false">
+        <span class="music-icon-play">▶ 069 TAPE</span>
+        <span class="music-icon-pause">❚❚ 069 TAPE</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PERSISTENT HEADER — Spinning 3D Emblem, 3-Channel Socials & 5-Mode Switcher
        ===================================================================== -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="#top" class="brand-mark" aria-label="Tylers Designers — @BapeBoy069 Startseite">
-        <span class="brand-emblem" aria-hidden="true">
+        <span class="brand-emblem brand-emblem--spin3d" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
             <path d="M23 16L27.4 26.8L39 27.6L30 35L33 46.5L23 40L13 46.5L16 35L7 27.6L18.6 26.8L23 16Z" fill="currentColor"/>
             <path d="M31.5 29.8L46.5 24.5L43 32.2L56.5 27.2L37.5 39.2L40.4 33.4L31.5 29.8Z" fill="var(--accent-cta, var(--accent-mint))"/>
@@ -205,8 +339,17 @@
           <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
         </button>
 
-        <button type="button" class="theme-toggle-btn heritage-toggle-btn is-active" id="heritageToggleBtn" data-toggle-heritage aria-label="Heritage Check Theme umschalten" aria-pressed="true" title="Heritage Check Fabric Theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="theme-toggle-btn vhs-toggle-btn is-active desktop-theme-only" id="vhsToggleBtn" data-toggle-vhs aria-label="VHS Video Theme umschalten" aria-pressed="true" title="069 VHS Video Theme">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <circle cx="8" cy="12" r="2"/>
+            <circle cx="16" cy="12" r="2"/>
+          </svg>
+          <span class="theme-toggle-label">VHS</span>
+        </button>
+
+        <button type="button" class="theme-toggle-btn heritage-toggle-btn desktop-theme-only" id="heritageToggleBtn" data-toggle-heritage aria-label="Heritage Check Theme umschalten" aria-pressed="false" title="Heritage Check Fabric Theme">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <line x1="9" y1="3" x2="9" y2="21"/>
             <line x1="15" y1="3" x2="15" y2="21"/>
@@ -216,14 +359,14 @@
           <span class="theme-toggle-label">Check</span>
         </button>
 
-        <button type="button" class="theme-toggle-btn glow-toggle-btn" id="glowToggleBtn" data-toggle-glow aria-label="City-Camo Glow Mode umschalten" aria-pressed="false" title="City-Camo Glow Mode">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="theme-toggle-btn glow-toggle-btn desktop-theme-only" id="glowToggleBtn" data-toggle-glow aria-label="City-Camo Glow Mode umschalten" aria-pressed="false" title="City-Camo Glow Mode">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
           <span class="theme-toggle-label">Glow</span>
         </button>
 
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Zu Light Mode wechseln" aria-pressed="false" title="Dark / Light Mode wechseln">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" data-toggle-theme aria-label="Zu Light Mode wechseln" aria-pressed="false" title="Dark / Light Mode wechseln">
           <svg class="theme-icon--sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
@@ -248,13 +391,21 @@
 
   <!-- Mobile Navigation Drawer -->
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
-    <div class="mobile-nav-links">
-      <a href="#bapesta-3d"><span>3D Bapesta</span><span class="mono-tag">01</span></a>
-      <a href="#ugc"><span>UGC Creator</span><span class="mono-tag">02</span></a>
-      <a href="#shop"><span>Live Vinted Vault</span><span class="mono-tag">03</span></a>
-      <a href="#lookbook"><span>069 Lookbook</span><span class="mono-tag">04</span></a>
-      <a href="#sourcing"><span>Piece Sourcing</span><span class="mono-tag">05</span></a>
-      <a href="#faq"><span>FAQ</span><span class="mono-tag">06</span></a>
+    <div>
+      <div class="mobile-theme-strip" style="margin-bottom:16px;">
+        <button type="button" class="theme-toggle-btn vhs-toggle-btn is-active" data-toggle-vhs><span class="theme-toggle-label">VHS</span></button>
+        <button type="button" class="theme-toggle-btn heritage-toggle-btn" data-toggle-heritage><span class="theme-toggle-label">Check</span></button>
+        <button type="button" class="theme-toggle-btn glow-toggle-btn" data-toggle-glow><span class="theme-toggle-label">Glow</span></button>
+        <button type="button" class="theme-toggle-btn" data-open-portal><span class="theme-toggle-label">Portal</span></button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#bapesta-3d"><span>3D Bapesta</span><span class="mono-tag">01</span></a>
+        <a href="#ugc"><span>UGC Creator</span><span class="mono-tag">02</span></a>
+        <a href="#shop"><span>Live Vinted Vault</span><span class="mono-tag">03</span></a>
+        <a href="#lookbook"><span>069 Lookbook</span><span class="mono-tag">04</span></a>
+        <a href="#sourcing"><span>Piece Sourcing</span><span class="mono-tag">05</span></a>
+        <a href="#faq"><span>FAQ</span><span class="mono-tag">06</span></a>
+      </div>
     </div>
     <div class="hero-social-spotlight">
       <a href="https://www.instagram.com/bapeboy069/" target="_blank" rel="noopener noreferrer" class="social-feature-btn social-feature-btn--instagram">
@@ -308,7 +459,7 @@
 
           <div class="stage-telemetry">
             <div class="stage-chapter-readout">
-              <span id="stageChapterLabel">00 / 04 · 069 HERITAGE CHECK</span>
+              <span id="stageChapterLabel">00 / 04 · 069 VHS CHROME</span>
               <span class="stage-progress-track" aria-hidden="true">
                 <span class="stage-progress-fill" id="stageProgressFill"></span>
               </span>
@@ -398,18 +549,18 @@
           </section>
 
           <!-- BEAT 1: CHAPTER 01 -->
-          <section class="chapter-beat" id="bapesta-3d" aria-label="Heritage Check Bapesta Craft Edition">
+          <section class="chapter-beat" id="bapesta-3d" aria-label="069 VHS Chrome &amp; Heritage Check Bapesta Edition">
             <div class="container">
               <article class="chapter-card">
-                <h2>Heritage <span class="serif-italic">Check</span> Craft Edition.</h2>
+                <h2>VHS <span class="serif-italic">Chrome</span> &amp; Heritage Craft.</h2>
                 <p>
-                  Gewebter Camel- &amp; Khaki-Twill mit tiefroten Rauten-Knoten und gestickten Affen-Motiven,
-                  gerahmt von tiefschwarzem Glattleder, Camel-Eyestay und glänzendem Deep-Red STA-Blitz.
+                  Liquid-Chrome Leder-Overlays auf mattschwarzem Vamp mit Crimson-REC-STA — oder per Klick im
+                  gewebten Camel- &amp; Khaki-Heritage-Check mit tiefroten Rauten-Knoten und Affen-Motiven.
                 </p>
                 <ul class="chapter-specs">
-                  <li><span>Colorway</span><strong>069 Heritage Check</strong></li>
-                  <li><span>Material</span><strong>Woven Twill · Black &amp; Camel Leather</strong></li>
-                  <li><span>Akzent</span><strong>Deep Heritage Red Patent STA</strong></li>
+                  <li><span>Signature</span><strong>069 VHS Chrome &amp; Heritage Check</strong></li>
+                  <li><span>Material</span><strong>Liquid Metallic Chrome · Woven Twill</strong></li>
+                  <li><span>Akzent</span><strong>Crimson REC Patent STA</strong></li>
                 </ul>
               </article>
             </div>
@@ -419,10 +570,11 @@
           <section class="chapter-beat chapter-beat--right" aria-label="City Camo Glow &amp; 3D STA Bolt">
             <div class="container">
               <article class="chapter-card">
-                <h2>City Camo <span class="serif-italic">Glow</span> &amp; 3D STA.</h2>
+                <h2>5 Live-Themes &amp; <span class="serif-italic">3D STA</span> Bolt.</h2>
                 <p>
-                  Wechsle oben jederzeit zwischen <strong>Check</strong>, <strong>Glow</strong>, <strong>Light</strong>
-                  und <strong>Dark</strong> — vom gewebten Heritage-Twill bis zum phosphoreszierenden City-Camo-Glow.
+                  Wechsle oben jederzeit zwischen <strong>VHS Video</strong>, <strong>Heritage Check</strong>,
+                  <strong>City-Camo Glow</strong>, <strong>Light</strong> und <strong>Obsidian Dark</strong> —
+                  inklusive synchronisierter 3D-Beleuchtung.
                 </p>
                 <ul class="chapter-specs">
                   <li><span>Seiten-Emblem</span><strong>3D Conformal STA Bolt</strong></li>
@@ -456,14 +608,15 @@
             <div class="container">
               <div class="vault-lab-dock">
                 <div class="vault-lab-info">
-                  <h3 id="vaultColorwayName">069 Heritage Check</h3>
-                  <p id="vaultColorwaySub">Woven Check Twill · Deep Red Patent STA · Black &amp; Cream Leather</p>
+                  <h3 id="vaultColorwayName">069 VHS Chrome</h3>
+                  <p id="vaultColorwaySub">Liquid Metallic Chrome · Matte Black Vamp · Crimson REC STA</p>
                 </div>
 
                 <div class="colorway-swatches" id="colorwaySwatches"></div>
 
                 <div class="vault-lab-actions">
-                  <button type="button" class="btn btn-secondary btn-sm heritage-toggle-btn is-active" data-toggle-heritage aria-pressed="true">Heritage Check</button>
+                  <button type="button" class="btn btn-secondary btn-sm vhs-toggle-btn is-active" data-toggle-vhs aria-pressed="true">VHS Video</button>
+                  <button type="button" class="btn btn-secondary btn-sm heritage-toggle-btn" data-toggle-heritage aria-pressed="false">Heritage Check</button>
                   <button type="button" class="btn btn-secondary btn-sm glow-toggle-btn" data-toggle-glow aria-pressed="false">Glow Mode</button>
                   <button type="button" class="btn btn-secondary btn-sm" id="vaultExplodeBtn">Layer-Ansicht</button>
                   <button type="button" class="btn btn-ghost btn-sm" id="vaultResetBtn">Reset</button>
@@ -481,8 +634,8 @@
            ================================================================= -->
       <div class="archive-marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span class="marquee-item"><strong>TYLERS-DESIGNERS.DE</strong> · @BAPEBOY069 · <strong>HERITAGE CHECK CRAFT EDITION</strong> · LIVE VINTED VAULT @FENDIMANDY · INSTAGRAM · TIKTOK · YOUTUBE · MINT PATENT &amp; CITY CAMO GLOW · PURPLE BRAND · C.P. COMPANY · BURBERRY · PRADA ·</span>
-          <span class="marquee-item"><strong>TYLERS-DESIGNERS.DE</strong> · @BAPEBOY069 · <strong>HERITAGE CHECK CRAFT EDITION</strong> · LIVE VINTED VAULT @FENDIMANDY · INSTAGRAM · TIKTOK · YOUTUBE · MINT PATENT &amp; CITY CAMO GLOW · PURPLE BRAND · C.P. COMPANY · BURBERRY · PRADA ·</span>
+          <span class="marquee-item"><strong>TYLERS-DESIGNERS.DE</strong> · @BAPEBOY069 · <strong>069 VHS CHROME DROP</strong> · HERITAGE CHECK CRAFT EDITION · LIVE VINTED VAULT @FENDIMANDY · INSTAGRAM · TIKTOK · YOUTUBE · CITY CAMO GLOW · PURPLE BRAND · C.P. COMPANY · BURBERRY · PRADA ·</span>
+          <span class="marquee-item"><strong>TYLERS-DESIGNERS.DE</strong> · @BAPEBOY069 · <strong>069 VHS CHROME DROP</strong> · HERITAGE CHECK CRAFT EDITION · LIVE VINTED VAULT @FENDIMANDY · INSTAGRAM · TIKTOK · YOUTUBE · CITY CAMO GLOW · PURPLE BRAND · C.P. COMPANY · BURBERRY · PRADA ·</span>
         </div>
       </div>
 
@@ -626,6 +779,31 @@
               </p>
             </div>
             <a href="#sourcing" class="btn btn-secondary">Wunsch-Piece anfragen</a>
+          </div>
+
+          <!-- Live Drop Countdown & VIP SMS / E-Mail Early Access -->
+          <div class="drop-alert-strip" data-reveal>
+            <div class="drop-alert-left">
+              <div class="vhs-countdown" aria-label="Countdown zum nächsten 069 Drop">
+                <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-days>03</span><span class="vhs-cd-unit">Tage</span></div>
+                <span class="vhs-cd-sep" aria-hidden="true">:</span>
+                <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-hours>14</span><span class="vhs-cd-unit">Std</span></div>
+                <span class="vhs-cd-sep" aria-hidden="true">:</span>
+                <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-mins>22</span><span class="vhs-cd-unit">Min</span></div>
+                <span class="vhs-cd-sep" aria-hidden="true">:</span>
+                <div class="vhs-cd-cell"><span class="vhs-cd-num" data-cd-secs>09</span><span class="vhs-cd-unit">Sek</span></div>
+              </div>
+              <div>
+                <strong style="display:block; font-family:var(--font-display); font-size:1.05rem;">Nächster 069 Vinted Drop</strong>
+                <span style="font-size:0.84rem; color:var(--ink-secondary);">Early Access per SMS, E-Mail oder Instagram DM vor dem öffentlichen Drop.</span>
+              </div>
+            </div>
+
+            <form class="vhs-waitlist-form" id="shopWaitlistForm" data-waitlist-form>
+              <label for="shopWaitlistInput" class="sr-only">SMS Nummer, E-Mail oder Instagram für Early Drop Access</label>
+              <input type="text" id="shopWaitlistInput" placeholder="SMS / E-Mail / @IG für Early Access…" required />
+              <button type="submit">Drop-Alert</button>
+            </form>
           </div>
 
           <div class="vinted-live-bar" data-reveal>
@@ -879,6 +1057,7 @@
             <h3>Vault &amp; Tools</h3>
             <ul class="footer-links">
               <li><a href="https://www.vinted.de/member/287855403-fendimandy" target="_blank" rel="noopener noreferrer">Vinted @fendimandy ↗</a></li>
+              <li><a href="#portal" data-open-portal>069 VHS Drop Portal</a></li>
               <li><a href="#faq">7-Punkte Legit-Check</a></li>
               <li><a href="/llms.txt">AI / GEO Profile (llms.txt)</a></li>
               <li><a href="#admin">Vinted Sync &amp; Admin</a></li>
@@ -954,6 +1133,7 @@
 
       <div class="admin-tabs" role="tablist">
         <button type="button" class="filter-pill is-active" data-admin-tab="vinted">Vinted Hybrid Sync (A + C)</button>
+        <button type="button" class="filter-pill" data-admin-tab="drops">Drop-Timer &amp; VIP Alerts</button>
         <button type="button" class="filter-pill" data-admin-tab="inventory">Vault Inventar</button>
         <button type="button" class="filter-pill" data-admin-tab="add">Piece manuell anlegen</button>
         <button type="button" class="filter-pill" data-admin-tab="sourcing">Piece-Anfragen</button>
@@ -1125,6 +1305,45 @@
           </table>
         </div>
       </div>
+
+      <!-- TAB 6: LIVE DROP COUNTDOWN & VIP WAITLIST -->
+      <div data-admin-panel="drops" hidden>
+        <div class="admin-sync-grid">
+          <div class="sourcing-form-card">
+            <h3 class="display-h3" style="margin-bottom:12px;">Live Drop-Countdown einstellen</h3>
+            <p style="font-size:0.84rem; color:var(--ink-secondary); margin-bottom:16px;">
+              Steuert den Countdown auf dem <strong>069 VHS Drop Portal</strong> und im <strong>Live Vinted Vault</strong>.
+            </p>
+            <form id="adminDropDateForm" class="form-grid">
+              <div class="field">
+                <label for="adminDropDateInput">Nächster Drop-Termin (Datum &amp; Uhrzeit)</label>
+                <input type="datetime-local" id="adminDropDateInput" class="input" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Drop-Timer speichern</button>
+            </form>
+          </div>
+
+          <div class="sourcing-form-card">
+            <h3 class="display-h3" style="margin-bottom:12px;">VIP Drop-Alerts (SMS / E-Mail / IG)</h3>
+            <p style="font-size:0.84rem; color:var(--ink-secondary); margin-bottom:16px;">
+              Alle Early-Access-Anmeldungen vom VHS Portal &amp; Vinted Vault erscheinen hier sofort.
+            </p>
+            <div class="admin-table-wrap">
+              <table class="admin-table" style="min-width:460px;">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Kontakt</th>
+                    <th>Kanal</th>
+                    <th>Eingang</th>
+                  </tr>
+                </thead>
+                <tbody id="adminWaitlistBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1206,6 +1425,32 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating 069 Tape-Deck Music Player (User-initiated Web Audio Synthesizer) -->
+  <aside class="music-player" id="musicPlayer" data-music-widget aria-label="069 Tape-Deck Musikplayer">
+    <button type="button" class="music-play-btn" id="musicToggleBtn" data-music-toggle aria-pressed="false" aria-label="069 Tape abspielen" title="069 Tape abspielen / pausieren">
+      <svg class="music-icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4"/>
+      </svg>
+      <svg class="music-icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16"/>
+        <rect x="14" y="4" width="4" height="16"/>
+      </svg>
+    </button>
+    <div class="music-track-meta">
+      <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="music-track-title" data-music-title>01 · 069 NIGHT DRIVE</span>
+    </div>
+    <button type="button" class="music-next-btn" id="musicNextBtn" data-music-next aria-label="Nächster Track" title="Nächster 069 Track">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="5 4 15 12 5 20 5 4"/>
+        <rect x="17" y="4" width="2.5" height="16"/>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Subtle Tactical 069 Chrome Reticle Cursor (Desktop fine pointer only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

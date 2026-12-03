@@ -6,7 +6,9 @@ const KEYS = {
   WATCHLIST: 'td069_watchlist_v3',
   SOURCING: 'td069_sourcing_v3',
   UGC: 'td069_ugc_v3',
-  THEME: 'td069_theme_v4',
+  WAITLIST: 'td069_waitlist_v1',
+  DROP_TARGET: 'td069_drop_target_v1',
+  THEME: 'td069_theme_v5',
   GLOW: 'td069_glow_v3',
 };
 
@@ -218,13 +220,32 @@ export function addUgcInquiry(entry) {
   return list;
 }
 
+export function getWaitlistEntries() {
+  return safeParse(safeGet(KEYS.WAITLIST), []);
+}
+
+export function addWaitlistEntry(entry) {
+  const list = getWaitlistEntries();
+  list.unshift(entry);
+  safeSet(KEYS.WAITLIST, JSON.stringify(list));
+  return list;
+}
+
+export function getDropTargetIso() {
+  return safeGet(KEYS.DROP_TARGET) || '';
+}
+
+export function saveDropTargetIso(isoStr) {
+  if (isoStr) safeSet(KEYS.DROP_TARGET, String(isoStr));
+}
+
 export function getSavedTheme() {
   const saved = safeGet(KEYS.THEME);
-  return saved === 'light' || saved === 'dark' || saved === 'heritage' ? saved : 'heritage';
+  return saved === 'light' || saved === 'dark' || saved === 'heritage' || saved === 'vhs' ? saved : 'vhs';
 }
 
 export function saveTheme(theme) {
-  const normalized = theme === 'light' || theme === 'dark' ? theme : 'heritage';
+  const normalized = theme === 'light' || theme === 'dark' || theme === 'heritage' ? theme : 'vhs';
   safeSet(KEYS.THEME, normalized);
 }
 

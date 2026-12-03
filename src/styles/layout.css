@@ -214,6 +214,13 @@
     linear-gradient(180deg, hsla(186, 18%, 4%, 0.56) 0%, hsla(186, 18%, 4%, 0.42) 50%, hsla(186, 18%, 4%, 0.68) 100%);
 }
 
+:root[data-theme="vhs"] .experience-track {
+  background:
+    linear-gradient(95deg, rgba(6, 7, 10, 0.76) 0%, rgba(6, 7, 10, 0.44) 48%, rgba(6, 7, 10, 0.16) 78%, rgba(6, 7, 10, 0.34) 100%),
+    radial-gradient(circle at 72% 40%, rgba(225, 45, 57, 0.12), transparent 46%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.28) 0%, rgba(6, 7, 10, 0.12) 50%, rgba(6, 7, 10, 0.52) 100%);
+}
+
 :root[data-theme="heritage"] .experience-track {
   background:
     linear-gradient(95deg, rgba(16, 13, 10, 0.80) 0%, rgba(16, 13, 10, 0.52) 46%, rgba(16, 13, 10, 0.20) 76%, rgba(16, 13, 10, 0.34) 100%),
@@ -227,7 +234,7 @@
     linear-gradient(180deg, hsla(39, 25%, 90%, 0.52) 0%, hsla(39, 25%, 90%, 0.36) 50%, hsla(39, 25%, 90%, 0.65) 100%);
 }
 
-:root[data-glow="on"]:not([data-theme="light"]):not([data-theme="heritage"]) .experience-track {
+:root[data-glow="on"]:not([data-theme="light"]):not([data-theme="heritage"]):not([data-theme="vhs"]) .experience-track {
   background:
     radial-gradient(circle at 70% 38%, hsla(143, 100%, 58%, 0.15), transparent 46%),
     linear-gradient(180deg, hsla(156, 30%, 2.5%, 0.45) 0%, hsla(156, 30%, 2.5%, 0.32) 50%, hsla(156, 30%, 2.5%, 0.58) 100%);
@@ -479,9 +486,14 @@
 
 @media (min-width: 960px) {
   .vault-lab-dock {
-    grid-template-columns: 1.05fr 1.35fr auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 24px;
+    gap: 16px 24px;
+    padding: 18px 24px;
+  }
+  .vault-lab-dock .colorway-swatches {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 

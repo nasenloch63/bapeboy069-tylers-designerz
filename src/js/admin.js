@@ -2,12 +2,15 @@ import { SITE_CONFIG } from '../config/site.js';
 import {
   escapeHtml,
   formatEur,
+  getDropTargetIso,
   getProducts,
   getSourcingRequests,
   getUgcInquiries,
   getVintedSnapshot,
+  getWaitlistEntries,
   normalizeClientVintedItems,
   resetVintedSnapshot,
+  saveDropTargetIso,
   saveProducts,
   saveVintedSnapshot,
   showToast,
@@ -24,7 +27,7 @@ function buildVintedBookmarklet(siteOrigin, syncToken) {
   return `javascript:${encodeURIComponent(code)}`;
 }
 
-export function initAdmin({ onProductsChanged, onTriggerAutoSync, getSyncMeta }) {
+export function initAdmin({ onProductsChanged, onTriggerAutoSync, getSyncMeta, onDropDateChanged }) {
   const publicView = document.getElementById('publicView');
   const adminView = document.getElementById('adminView');
   const authModal = document.getElementById('adminAuthModal');
@@ -35,6 +38,9 @@ export function initAdmin({ onProductsChanged, onTriggerAutoSync, getSyncMeta })
   const inventoryBody = document.getElementById('adminProductsBody');
   const sourcingBody = document.getElementById('adminSourcingBody');
   const ugcBody = document.getElementById('adminUgcBody');
+  const waitlistBody = document.getElementById('adminWaitlistBody');
+  const dropDateForm = document.getElementById('adminDropDateForm');
+  const dropDateInput = document.getElementById('adminDropDateInput');
   const addForm = document.getElementById('adminAddProductForm');
   const syncStatusBox = document.getElementById('adminVintedStatusBox');
   const bookmarkletLink = document.getElementById('vintedBookmarkletLink');
@@ -163,7 +169,46 @@ export function initAdmin({ onProductsChanged, onTriggerAutoSync, getSyncMeta })
             .join('')
         : '<tr><td colspan="5" style="text-align:center; padding:32px; color:var(--ink-muted);">Noch keine UGC-Briefings eingegangen.</td></tr>';
     }
+
+    const leads = getWaitlistEntries();
+    if (waitlistBody) {
+      waitlistBody.innerHTML = leads.length
+        ? leads
+            .map(
+              (l) => `
+          <tr>
+            <td class="mono-tag">${escapeHtml(l.id)}</td>
+            <td><strong>${escapeHtml(l.contact)}</strong></td>
+            <td>${escapeHtml(l.type)}</td>
+            <td class="mono-tag">${new Date(l.createdAt).toLocaleString('de-DE')}</td>
+          </tr>`
+            )
+            .join('')
+        : '<tr><td colspan="4" style="text-align:center; padding:28px; color:var(--ink-muted);">Noch keine VIP Drop-Alert Anmeldungen vorhanden.</td></tr>';
+    }
+
+    if (dropDateInput) {
+      const iso = getDropTargetIso();
+      if (iso) {
+        const d = new Date(iso);
+        if (!Number.isNaN(d.getTime())) {
+          const pad = (n) => String(n).padStart(2, '0');
+          dropDateInput.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+      }
+    }
   }
+
+  dropDateForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = dropDateInput?.value;
+    if (!val) return;
+    const d = new Date(val);
+    if (Number.isNaN(d.getTime())) return;
+    saveDropTargetIso(d.toISOString());
+    if (onDropDateChanged) onDropDateChanged();
+    showToast('Drop-Countdown aktualisiert!');
+  });
 
   function showTab(tabName) {
     activeTab = tabName;

@@ -186,8 +186,8 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
   coolFill.position.set(-4.0, -1.8, 3.5);
   scene.add(coolFill);
 
-  // Mount sculpted 3D Bapesta inside a pivot rig (Default: 069 Heritage Check Craft Edition!)
-  const sneaker = createBapestaSneaker('heritageCheck', () => {
+  // Mount sculpted 3D Bapesta inside a pivot rig (Default: 069 VHS Chrome!)
+  const sneaker = createBapestaSneaker('vhsChrome', () => {
     renderer.render(scene, camera);
   });
   const rig = new THREE.Group();
@@ -210,8 +210,8 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
 
   // State
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let currentColorway = 'heritageCheck';
-  let currentTheme = 'heritage';
+  let currentColorway = 'vhsChrome';
+  let currentTheme = 'vhs';
   let isGlowMode = false;
   let scrollProgress = 0;
   let smoothProgress = 0;
@@ -388,6 +388,7 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
   function syncLighting() {
     const isLight = currentTheme === 'light';
     const isHeritage = currentTheme === 'heritage';
+    const isVhs = currentTheme === 'vhs';
     if (isGlowMode && !isLight) {
       ambientLight.color.set('#d9fff0');
       ambientLight.intensity = 0.28;
@@ -421,6 +422,17 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
       coolFill.intensity = 0.52;
       renderer.toneMappingExposure = 1.22;
       shadowDisc.material.opacity = 0.72;
+    } else if (isVhs) {
+      ambientLight.color.set('#e6ecf4');
+      ambientLight.intensity = 0.88;
+      keyLight.color.set('#ffffff');
+      keyLight.intensity = 2.65;
+      mintRim.color.set('#e12d39');
+      mintRim.intensity = 5.4;
+      coolFill.color.set('#cbd6e6');
+      coolFill.intensity = 1.05;
+      renderer.toneMappingExposure = 1.24;
+      shadowDisc.material.opacity = 0.76;
     } else {
       ambientLight.color.set('#eef7f6');
       ambientLight.intensity = 0.72;
@@ -464,7 +476,7 @@ export function initBapestaStage({ onColorwayChange, onChapterChange }) {
       renderer.render(scene, camera);
     },
     setTheme(theme) {
-      currentTheme = theme === 'light' || theme === 'heritage' ? theme : 'dark';
+      currentTheme = theme === 'light' || theme === 'heritage' || theme === 'vhs' ? theme : 'dark';
       syncLighting();
     },
     setGlow(enabled) {
